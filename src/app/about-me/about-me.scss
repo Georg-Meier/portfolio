@@ -18,8 +18,9 @@ section {
             h1 {@include font-karla($fs: 4rem,$fw: 700,$c: var(--all-h1-color));}
 }
 
-        .about-me-content {
-            @include dFlex($jc: space-between, $ai: flex-start, $g: 80px);width: 100%;
+        .about-me-content {@include dFlex($jc: space-between, $ai: flex-start, $g: 80px);
+                            width: 100%;
+                            
 
 
         .profile-picture-container {
@@ -48,12 +49,7 @@ section {
                 top: 0;
                 left: 0;
                 z-index: 2;
-                transition: transform 0.45s cubic-bezier(.22, 1, .36, 1);
-                will-change: transform;
-
-                &:hover {
-                    transform: translate(36px, -36px);
-                    content: url('/assets/img/about_me/profile_hover.jpg');
+                
                 }
             }
         }
@@ -62,7 +58,7 @@ section {
 
         .profile-info-container {
             @include dFlex($ai: flex-start, $fd: column, $g: 20px);
-            padding-top: 80px;
+            padding-top: 0;
 
             h1 {@include font-karla($fs: 4rem, $fw: 700, $c: var(--all-h1-color));}
 
@@ -103,11 +99,11 @@ section {
         }
     }
 }
-}
+
 
 
 @media (max-width: 1024px),
-(pointer: coarse) {
+
     section {
         .about-me-wrapper {
             @include dFlex($fd: column, $ai: center, $g: 40px);
@@ -127,7 +123,7 @@ section {
         }
     }
 }
-}
+
 
 @media (max-width: 768px),
 (pointer: coarse) {

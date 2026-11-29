@@ -6,14 +6,15 @@ section {
     @include font-karla(var(--white));
 
     .featured-projects-wrapper {
-        @include dFlex($jc: unset, $fd: column, $ai: unset);
+        @include dFlex($jc: center, $fd: column, $ai: center);
         padding: 24px 80px 128px 80px;
         width: 100%;
         height: 100%;
         max-width: 1920px;
+        text-align: center;
 
         h4 {
-            @include font-karla($fs: 1.5rem, $fw: 700, $c: var(--turquoise));
+            @include font-karla($fs: 1.5rem, $fw: 700, $c: var(--all-h4-color));
         }
 
         span {
@@ -35,7 +36,7 @@ section {
                     @include font-karla($fs: 1.125rem, $c: var(--white));
 
                     span {
-                        color: var(--turquoise);
+                        color: brown;
                     }
                 }
 
@@ -44,7 +45,7 @@ section {
                     white-space: nowrap;
 
                     span {
-                        color: var(--turquoise);
+                        color: brown;
                     }
                 }
             }
@@ -55,50 +56,36 @@ section {
         }
 
         .block {
-            @include dFlex($jc: space-between, $ai: center);
+            @include dFlex($jc: center, $fd: column, $ai: center);
             width: 100%;
             height: 100%;
+            text-align: center;
 
             &:hover {
                 cursor: pointer;
-
-                .block-left {
-                    h3:after {
-                        content: '';
-                        display: inline-block;
-                        width: 13px;
-                        height: 13px;
-                        margin-left: 8px;
-                        background-image: url('./../../assets/img/featured_projects/arrow_outward.svg');
-                        background-size: 13px 13px;
-                        background-repeat: no-repeat;
-                        background-position: center;
-                        vertical-align: middle;
-                    }
-
-                    background-color: grey;
-                }
-
-                .block-right img {
-                    opacity: 1;
-                }
             }
 
             .block-left {
-                @include dFlex($jc: space-between);
-                border-top: var(--turquoise) solid 1px;
+                @include dFlex($fd: column, $ai: center, $g: 16px);
+                border-top: brown solid 1px;
                 width: 70%;
                 padding: 40px 32px 40px 32px;
+                text-align: center;
+                transition: background-color 0.3s ease;
+
+                &:hover{
+                    background-color: #e8dfd2;
+                }
 
                 h3 {
-                    @include font-fira-code($fs: 1.5rem, $fw: 700, $c: var(--white));
+                    @include font-fira-code($fs: 1.5rem, $fw: 700, $c: var(--all-h3-color));
                 }
 
                 .work-sets {
                     @include font-karla($fs: 1.125rem);
 
                     span {
-                        color: var(--turquoise);
+                        color: brown;
                     }
                 }
             }
@@ -130,7 +117,7 @@ section {
 
             &:last-child {
                 .block-left {
-                    border-bottom: var(--turquoise) solid 1px;
+                    border-bottom: brown solid 1px;
                 }
             }
         }

@@ -95,7 +95,7 @@ a {
 }
 
 h2 {
-    @include mixin.font-fira-code($fs: 4rem, $fw: 700, $c: var(--turquoise));
+    @include mixin.font-fira-code($fs: 4rem, $fw: 700, $c: var(--all-h2-color));
     padding-bottom: 20px;
     hyphens: auto;
     word-break: break-word;
@@ -105,13 +105,13 @@ h2 {
 
     @media (max-width: 1024px),
     (pointer: coarse) {
-        @include mixin.font-fira-code($fs: 3.2rem, $fw: 700, $c: var(--turquoise));
+        @include mixin.font-fira-code($fs: 3.2rem, $fw: 700);
         padding-bottom: 14px;
     }
 
     @media (max-width: 380px),
     (pointer: coarse) {
-        @include mixin.font-fira-code($fs: 2.25rem, $fw: 700, $c: var(--turquoise));
+        @include mixin.font-fira-code($fs: 2.25rem, $fw: 700);
     }
 
 }
