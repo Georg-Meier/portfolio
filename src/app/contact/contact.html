@@ -1,54 +1,37 @@
 <section>
     <div class="contact-wrapper">
         <div class="contact-text">
-            @if (currentLanguage() === 'en') {
-            <h3>Contact me</h3>
-            <h2>Let's work <br> together</h2>
-            <h3>Got a problem to solve?</h3>
-            <p>
-                I’m always open to exciting opportunities in web and app development, especially in projects that value
-                modern technologies, clean code, and creative problem-solving.
-                As a curious and motivated developer, I quickly adapt to new tools and frameworks and focus on
-                delivering real value through efficient, well-structured, and scalable solutions.
-                If you’re looking for someone who combines passion, persistence, and precision, I’d be happy to connect
-                and contribute to your next project!
-                <br><br>
-                Need a Frontend developer? <span>Let’s talk!</span>
-            </p>
-            } @else {
-            <h3>Kontaktieren Sie mich</h3>
+           
+            <h3>Kontaktieren Sie uns</h3>
             <h2>Lasst uns <br> zusammenarbeiten</h2>
             <h3>Haben Sie ein Problem zu lösen?</h3>
-            <p>
-                Ich bin immer offen für spannende Projekte im Bereich Web- und App-Entwicklung – besonders dort, wo
+            <h4>
+                Wir sind immer offen für spannende Projekte im Bereich Web- und App-Entwicklung – besonders dort, wo
                 moderne Technologien, saubere Code-Strukturen und kreative Lösungen gefragt sind.
-                Als wissbegieriger Entwickler arbeite ich mich schnell in neue Tools und Frameworks ein und lege großen
+                Als wissbegierige Entwickler arbeiten wir uns schnell in neue Tools und Frameworks ein und legen großen
                 Wert darauf, durch strukturierte, effiziente und nachhaltige Entwicklung echten Mehrwert zu schaffen.
-                Wenn Sie jemanden suchen, der Leidenschaft, Lernfreude und technische Präzision verbindet, dann freue
-                ich
-                mich darauf, von Ihnen zu hören.
-                <br><br>
-                Brauchen Sie einen Frontend-Entwickler? <span>Lassen Sie uns reden!</span>
-            </p>
-            }
+                Wenn Sie jemanden suchen, der Leidenschaft, Lernfreude und technische Präzision verbindet, dann freuen
+                wir uns, von Ihnen zu hören.
+            </h4>
+            
         </div>
+
         <form (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" autocomplete="off" data-form-type="other">
             <div class="label-wrapper">
-                <label for="name">{{ currentLanguage() === 'en' ? 'What\'s your name?' : 'Wie heißen Sie?' }}</label>
+                <label for="name">Wie heißen Sie?</label>
                 <input #name="ngModel" id="name" autocomplete="off" [(ngModel)]="contactData.name" name="name" type="text"
                     [placeholder]="getNamePlaceholder(!!(name.invalid && (name.touched || contactForm.submitted)))"
                     required [class.invalid]="name.invalid && (name.touched || contactForm.submitted)" />
             </div>
             <div class="label-wrapper">
-                <label for="email">{{ currentLanguage() === 'en' ? 'What\'s your email?' : 'Wie lautet Ihre E-Mail?'
-                    }}</label>
+                <label for="email">Wie lautet Ihre E-Mail?</label>
                 <input #email="ngModel" id="email" autocomplete="off" [(ngModel)]="contactData.email" name="email" type="email"
                     [placeholder]="getEmailPlaceholder(!!(email.invalid && (email.touched || contactForm.submitted)))"
                     required pattern=".+@.+\..+"
                     [class.invalid]="email.invalid && (email.touched || contactForm.submitted)" />
             </div>
             <div class="label-wrapper">
-                <label for="message">{{ currentLanguage() === 'en' ? 'How can I help you?' : 'Wie kann ich Ihnen helfen?' }}</label>
+                <label for="message">Wie kann ich Ihnen helfen?</label>
                 <textarea #message="ngModel" id="message" rows="1" minlength="3" [(ngModel)]="contactData.message" name="message"
                     (input)="onTextareaInput($event)"
                     [placeholder]="getMessagePlaceholder(!!(message.invalid && (message.touched || contactForm.submitted)))"
@@ -59,26 +42,21 @@
                     <img id="accept-policy" (click)="toggleAcceptPolicy()"
                         [src]="acceptPolicy ? '/assets/img/contact/square_checked.svg' : '/assets/img/contact/square.svg'"
                         alt="Square icon to check" />
-                    @if (currentLanguage() === 'en') {
-                    <p>I've read the <a routerLink="/privacy-policy">privacy policy</a> and agree to the
-                        processing of my data as outlined.</p>
-                    } @else {
                     <p>Ich habe die <a routerLink="/privacy-policy">Datenschutzrichtlinie</a> gelesen und
                         stimme der Verarbeitung meiner Daten wie beschrieben zu.</p>
-                    }
+                    
                 </div>
                 <p class="policy-warning">
                     @if (!acceptPolicy && contactForm.submitted) {
-                    {{ currentLanguage() === 'en' ? 'Please accept the privacy policy.' :
-                    'Bitte akzeptieren Sie die Datenschutzrichtlinie.' }}
+                    Bitte akzeptieren Sie die Datenschutzrichtlinie.' 
                     }
                 </p>
             </div>
             <button class="btn" type="submit" [disabled]="emailSending">
                 @if (!emailSending) {
-                <span>{{ currentLanguage() === 'en' ? 'Say Hello :)' : 'Sag Hallo :)' }}</span>
+                <span>Sag Hallo</span>
                 } @else {
-                <span>{{ currentLanguage() === 'en' ? 'Sending...' : 'Wird gesendet...' }}</span>
+                <span>Wird gesendet...</span>
                 }
             </button>
             @if (emailSent) {
@@ -86,7 +64,7 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 6L9 17L4 12" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <p>{{ currentLanguage() === 'en' ? 'Message sent successfully! I\'ll get back to you soon.' : 'Nachricht erfolgreich gesendet! Ich melde mich bald bei Ihnen.' }}</p>
+                <p>Nachricht erfolgreich gesendet! Ich melde mich bald bei Ihnen.</p>
             </div>
             }
             @if (emailError) {
@@ -113,7 +91,7 @@
                     <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M12 9v4M12 17h.01" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <p>{{ currentLanguage() === 'en' ? 'Please fill out all fields correctly and accept the privacy policy.' : 'Bitte füllen Sie alle Felder korrekt aus und akzeptieren Sie die Datenschutzrichtlinie.' }}</p>
+                <p>Bitte füllen Sie alle Felder korrekt aus und akzeptieren Sie die Datenschutzrichtlinie.</p>
             </div>
             }
         </form>

@@ -17,14 +17,18 @@ section {
             width: 50%;
 
             h3 {
-                @include font-karla($fs: 1.5rem, $fw: 500, $c: var(--turquoise));
+                @include font-karla($fs: 1.5rem, $fw: 500, $c: var(--all-h3-color));
+            }
+
+            h4{ 
+                @include font-karla($fs: 1.125rem, $fw: 400, $c: var(--all-h4-color));
             }
 
             p {
-                @include font-karla($fs: 1.125rem, $fw: 400);
+                @include font-karla($fs: 1.125rem, $fw: 400, $c: var(--all-p-color));
 
                 span {
-                    @include font-karla($fs: 1.125rem, $fw: 700, $c: var(--turquoise));
+                    @include font-karla($fs: 1.125rem, $fw: 700, $c: brown);
                 }
             }
         }
@@ -32,17 +36,17 @@ section {
         form {
             @include dFlex($fd: column, $ai: flex-start, $jc: unset);
             width: 50%;
-            border-top: 1px solid var(--turquoise);
+            border-top: 1px solid brown;
             position: relative;
 
             .label-wrapper {
                 @include dFlex($fd: column, $g: 16px, $ai: flex-start);
                 width: 100%;
                 padding: 16px 0;
-                border-bottom: 1px solid var(--turquoise);
+                border-bottom: 1px solid brown;
 
                 label {
-                    @include font-fira-code($fs: 1.5rem, $fw: 500, $c: var(--turquoise));
+                    @include font-fira-code($fs: 1.5rem, $fw: 500, $c: var(--all-labor-color));
                     padding-left: 16px;
                 }
 
@@ -96,24 +100,24 @@ section {
 
                     img {
                         cursor: pointer;
+    transition: opacity 0.3s ease;
 
-                        &:hover {
-                            background-color: var(--turquoise-hover);
-                            border-radius: 50%;
+    &:hover {
+        opacity: 0.7;
                         }
                     }
 
                     p {
-                        @include font-karla($fs: 1rem, $fw: 400, $c: var(--white));
+                        @include font-karla($fs: 1rem, $fw: 400, $c: var(--all-p-color));
 
                         a {
-                            @include font-fira-code($fs: 1rem, $fw: 400, $c: var(--turquoise));
+                            @include font-fira-code($fs: 1rem, $fw: 400, $c: var(--all-p-color));
                             cursor: pointer;
 
                             &:hover {
                                 color: var(--white);
                                 text-decoration: underline;
-                                text-decoration-color: var(--turquoise);
+                                text-decoration-color: brown;
                                 text-underline-offset: 4px;
                                 text-decoration-thickness: 2px;
                             }
@@ -128,11 +132,29 @@ section {
             }
 
             button {
-                margin: 16px auto 80px auto;
-                display: block;
-                background-color: transparent;
-                @include font-karla($fs: 1rem, $fw: 700, $c: var(--white));
-                cursor: pointer;
+    margin: 16px auto 80px auto;
+    display: block;
+    background-color: white;
+    border: 1px solid var(--all-h1-color);
+    transition: background-color 0.3s ease;
+
+    @include font-karla($fs: 1rem, $fw: 700, $c: var(--all-h1-color));
+
+    cursor: pointer;
+
+    span {
+        color: var(--all-h1-color);
+        transition: none;
+    }
+
+    &:hover:not(:disabled) {
+        background-color: #e8dfd2;
+        transform: none;
+    }
+
+    &:hover:not(:disabled) span {
+        transform: none;
+    }
 
                 &:disabled {
                     opacity: 0.6;
@@ -149,7 +171,7 @@ section {
                 margin: 24px auto 0 auto;
                 padding: 16px 24px;
                 background: rgba(61, 207, 182, 0.1);
-                border: 1px solid var(--turquoise);
+                border: 1px solid brown;
                 border-radius: 100px;
                 animation: fadeInUpCenter 0.5s ease-out;
                 width: 100%;
@@ -159,7 +181,7 @@ section {
                 }
 
                 p {
-                    @include font-karla($fs: 1rem, $fw: 400, $c: var(--turquoise));
+                    @include font-karla($fs: 1rem, $fw: 400, $c: var(--all-p-color));
                     margin: 0;
                     text-align: center;
                 }
@@ -261,7 +283,7 @@ section {
                 width: 100%;
 
                 button {
-                    border-color: var(--turquoise);
+                    border-color: brown;
                     margin: 40px auto 0 auto;
                 }
 
@@ -287,14 +309,14 @@ section {
 
             .contact-text {
                 h3 {
-                    @include font-karla($fs: 1.25rem, $fw: 500, $c: var(--turquoise));
+                    @include font-karla($fs: 1.25rem, $fw: 500, $c: var(--all-h3-color));
                 }
 
                 p {
                     @include font-karla($fs: 1rem, $fw: 400);
 
                     span {
-                        @include font-karla($fs: 1rem, $fw: 700, $c: var(--turquoise));
+                        @include font-karla($fs: 1rem, $fw: 700, $c: brown);
                     }
                 }
             }
@@ -302,7 +324,7 @@ section {
             form {
                 .label-wrapper {
                     label {
-                        @include font-fira-code($fs: 1.25rem, $fw: 500, $c: var(--turquoise));
+                        @include font-fira-code($fs: 1.25rem, $fw: 500, $c: var(--all-labor-color));
                     }
 
                     input,

@@ -68,7 +68,9 @@ body::-webkit-scrollbar-thumb {
     --all-h3-color: #71624d;
     --all-h4-color: #71624d;
     --all-p-color: #71624d;
+    --all-labor-color: #71624d;
 }
+
 
 
 h1,
@@ -160,7 +162,7 @@ h2 {
 
             span {
                 animation: scroll-text-button 3s linear infinite;
-                color: var(--turquoise);
+                color: brown;
                 transition: none;
             }
         }
