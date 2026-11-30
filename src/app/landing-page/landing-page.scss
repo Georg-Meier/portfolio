@@ -75,7 +75,7 @@ section {
             .postleft {
                 width: 0;
                 height: 220px;
-                border: 1px solid var(--turquoise);
+                border: 1px solid brown;
             }
         }
 
@@ -93,7 +93,13 @@ section {
                     background-color: white;
                     border: 1px solid var(--all-h1-color);
                     border-radius: 50px;
-                    padding: 12px;}
+                    padding: 12px;
+                    transition: background-color 0.3s ease;
+
+                    &:hover {
+                    background-color: #e8dfd2;
+                    }
+                    }
 
                 a {
                     @include font-fira-code($fs: 1rem, $fw: 400);
@@ -125,12 +131,12 @@ section {
                                 position: absolute;
                                 width: 8px;
                                 height: 8px;
-                                background-color: var(--turquoise);
+                                background-color: brown;
                                 border-radius: 50%;
                                 top: 50%;
                                 right: 36px;
                                 transform: translateY(-50%) rotate(-180deg);
-                                box-shadow: 0 0 6px var(--turquoise);
+                                box-shadow: 0 0 6px brown;
                             }
                         }
                     }
