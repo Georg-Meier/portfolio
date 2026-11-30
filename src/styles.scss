@@ -63,12 +63,12 @@ body::-webkit-scrollbar-thumb {
     --light-grey: rgba(255, 255, 255, 0.8);
     --warn: rgba(236, 123, 123, 0.8);
 
-    --all-h1-color: #71624d;
-    --all-h2-color: #71624d;
-    --all-h3-color: #71624d;
-    --all-h4-color: #71624d;
-    --all-p-color: #71624d;
-    --all-labor-color: #71624d;
+    --all-h1-color: #A65E28;
+    --all-h2-color: #A65E28;
+    --all-h3-color: #A65E28;
+    --all-h4-color: #A65E28;
+    --all-p-color: #A65E28;
+    --all-labor-color: #A65E28;
 }
 
 
@@ -219,6 +219,7 @@ body::before {
     inset: 0;
 
     background-image: url('/assets/img/background_image.jpg');
+
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
