@@ -1,18 +1,66 @@
-<footer>
+<footer id="footer">
     <div class="footer-wrapper">
-        <div>
-             <a routerLink="/">
-                <img src="/assets/img/logo_kit/transparent_logo.png" alt="Logo">
+        <div class="footer-contact">
+            <a href="/#contact" (click)="scroll.scrollTo('contact', $event)">
+                Kontakt
             </a>
-            <p>{{ currentLanguage() === 'en' ? 'Web Developer' : 'Webentwickler' }}</p>
-            <p>{{ currentLanguage() === 'en' ? 'Gelnhausen Germany' : 'Gelnhausen Deutschland' }}</p>
+            <p>
+                Steffen Mustermann
+            </p>
+            <div class="maps-wrapper" (click)="$event.stopPropagation()">
+                <button class="address-button" type="button" (click)="toggleNavigation($event)"
+                    [attr.aria-expanded]="showNavigation">
+                    Musterstraße 9
+                </button>
+                <button class="address-button" type="button" (click)="toggleNavigation($event)"
+                    [attr.aria-expanded]="showNavigation">
+                    63743 Aschaffenburg-Obernau
+                </button>
+
+                @if (showNavigation) {
+
+                <div class="navigation-menu">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Gartenstraße+9%2C+63743+Aschaffenburg%2C+Deutschland"
+                        target="_blank" rel="noopener noreferrer">
+                        Google Maps
+                    </a>
+                    <a href="https://maps.apple.com/?address=Gartenstraße%209,%2063743%20Aschaffenburg,%20Deutschland"
+                        target="_blank" rel="noopener noreferrer">
+                        Apple Karten
+                    </a>
+                   
+                </div>
+                }
+
+            </div>
+            <a href="tel:+496021123456" (click)="callPhone($event)" aria-label="Telefonnummer +49 6021 123456">
+                +49 6021 123456
+            </a>
+            <a href="mailto:main@birich.dev" (click)="sendEmail($event)" aria-label="E-Mail main@birich.dev">
+                steffen.mustermann@.de
+            </a>
         </div>
-        <p>&copy; {{ currentLanguage() === 'en' ? 'Birich 2026. All rights reserved.' : 'Birich 2026. Alle Rechte vorbehalten.' }}</p>
-        <nav class="footer-nav">
-            <a href="https://github.com/b-rich-dev" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/in/eugen-birich-8586aa389" target="_blank">LinkedIn</a>
-            <a href="mailto:main@birich.dev" target="_blank">Email</a>
-            <a routerLink="/legal-notice">{{ currentLanguage() === 'en' ? 'Legal Notice' : 'Impressum' }}</a>
-        </nav>
+        <div class="copyright">
+            <div class="social-icons">
+                <a href="https://wa.me/4917664629868" target="_blank" rel="noopener noreferrer" class="whatsapp-link" title="WhatsApp">
+                    <img src="/assets/img/header/whatsapp_logo.png" alt="WhatsApp" />
+                </a>
+                <a href="tel:+496021123456" class="phone-link" title="Telefon">
+                    <img src="/assets/img/header/telephone.png" alt="Telefon" />
+                </a>
+                <a href="https://www.instagram.com/georg.meier.1?igsh=NDYzazVnYmcwcmZp" target="_blank" rel="noopener noreferrer" class="instagram-link" title="Instagram">
+                    <img src="/assets/img/header/instagram_logo.png" alt="Instagram">
+                </a>
+                <a href="https://www.facebook.com/share/19DLg14kET/" target="_blank" rel="noopener noreferrer" class="facebook-link" title="Facebook">
+                    <img src="/assets/img/header/facebook_logo.png" alt="Facebook">
+                </a>
+            </div>
+            <p>
+                &copy; Birich 2026.
+            </p>
+            <p>
+                Alle Rechte vorbehalten.
+            </p>
+        </div>
     </div>
 </footer>

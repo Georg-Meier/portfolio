@@ -1,95 +1,95 @@
-import { Component, inject, Signal, ViewChild, ElementRef } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { LanguageService } from '../../services/language';
-import { RouterLink } from '@angular/router';
+import { Component, inject, ViewChild, ElementRef } from '@angular/core';
+import { Router, RouterLink, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { ScrollService } from '../../services/scroll.service';
+import { isPlatformBrowser } from '@angular/common';
+import { PLATFORM_ID } from '@angular/core';
 
-/**
- * Header Component
- * Handles the header section functionality including:
- * - Displaying navigation links
- * - Language toggle (German/English)
- * 
- * @author Eugen Birich
- * @version 1.0.0
- */
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
 export class Header {
-  /** Current language signal from LanguageService for multilingual support */
-  currentLanguage: Signal<'en' | 'de'> = inject(LanguageService).language;
 
-  /** ScrollService instance for handling smooth scrolling */
+  /** ScrollService for navigation */
   public scroll = inject(ScrollService);
 
-  /** LanguageService instance for managing language state */
-  set = inject(LanguageService);
+  /** Router */
+  private router = inject(Router);
 
-  /** Reference to the navigation dialog element */
-  @ViewChild('navDialog') navDialog!: ElementRef<HTMLDialogElement>;
+  /** Checks whether the code is running in the browser */
+  private platformId = inject(PLATFORM_ID);
 
-  /** Toggles the current language between English and German */
-  public toggleLanguage(): void {
-    this.set.toggleLanguageService();
+
+  /** Reference to the mobile navigation dialog */
+  @ViewChild('navDialog')
+  navDialog!: ElementRef<HTMLDialogElement>;
+
+  constructor() {
+
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd)
+      )
+      .subscribe(() => {
+        this.closeNavDialog();
+      });
+
   }
 
-  /** Opens the navigation dialog modal */
+  /** Opens the mobile hamburger menu */
   public openNavDialog(): void {
     this.openDialog(this.navDialog);
   }
 
-  /**
-   * Closes the navigation dialog modal
-   * Public method for template usage
-   */
+  /** Closes the mobile hamburger menu */
   public closeNavDialog(): void {
     this.closeDialog(this.navDialog);
   }
 
-  /**
-   * Generic method to open any dialog modal
-   * Disables body scrolling and sets up event listeners
-   * @param dialogRef - ElementRef to the dialog element
-   */
-  private openDialog(dialogRef: ElementRef<HTMLDialogElement>) {
+  /** Opens the dialog */
+  private openDialog(dialogRef: ElementRef<HTMLDialogElement>): void {
+
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const dlg = dialogRef?.nativeElement;
+
     if (!dlg) return;
 
     dlg.showModal();
     document.body.classList.add('no-scroll');
+
     this.setupDialogEventListeners(dlg);
   }
 
-  /**
-   * Generic method to close any dialog modal
-   * Re-enables body scrolling
-   * @param dialogRef - ElementRef to the dialog element
-   */
-  private closeDialog(dialogRef: ElementRef<HTMLDialogElement>) {
-    const dlg = dialogRef?.nativeElement;
-    if (!dlg) return;
+  /** Closes the dialog */
+  private closeDialog(dialogRef: ElementRef<HTMLDialogElement>): void {
 
-    dlg.close();
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const dlg = dialogRef?.nativeElement;
+
+    if (!dlg) return;
+    if (dlg.open) dlg.close();
+
     document.body.classList.remove('no-scroll');
   }
 
-  /**
-   * Sets up event listeners for dialog interactions
-   * Handles backdrop clicks and cleanup on dialog close
-   * @param dlg - The dialog HTML element
-   */
-  private setupDialogEventListeners(dlg: HTMLDialogElement) {
+  /** Handles clicks outside the dialog */
+  private setupDialogEventListeners(dlg: HTMLDialogElement): void {
+
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const onBackdropClick = (e: MouseEvent) => {
       if (e.target === dlg) dlg.close();
     };
 
     const onClose = () => {
       document.body.classList.remove('no-scroll');
+
       dlg.removeEventListener('click', onBackdropClick);
       dlg.removeEventListener('close', onClose);
     };

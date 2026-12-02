@@ -2,55 +2,34 @@
 
 header {
     @include dFlex();
-    @include font-fira-code($fs: 20px, $c: var(--all-h2-color));
+    @include font-fira-code($fs: 20px, $c: #000000);
+
     height: 98px;
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
-
     background: white;
 
     .header-wrapper {
-        @include dFlex($jc: space-between);
+        @include dFlex($jc: center);
+
         max-width: 1920px;
         width: 100%;
         height: 100%;
         padding: 0 80px;
-
-        .language-toggle {
-            width: 84px;
-            height: 28px;
-            background-image: url('/assets/img/header/english.svg');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            transition: background-image 0.3s ease;
-            position: relative;
-
-            &:hover {
-                cursor: pointer;
-                background-image: url('/assets/img/header/english_hover.svg');
-            }
-
-            &.german {
-                background-image: url('/assets/img/header/deutsch.svg');
-
-                &:hover {
-                    background-image: url('/assets/img/header/deutsch_hover.svg');
-                }
-            }
-        }
+        box-sizing: border-box;
 
         .nav-wrapper {
-            @include dFlex($jc: flex-start, $g: 32px);
+            @include dFlex($jc: space-between, $ai: center, $g: 32px);
             width: 100%;
         }
 
         nav {
             ul {
-                @include dFlex($jc: space-between, $g: 32px);
+                @include dFlex($jc: flex-start, $g: 32px);
+
                 width: 100%;
                 list-style: none;
 
@@ -58,37 +37,60 @@ header {
                     position: relative;
 
                     a {
-                        color: var(--all-h2-color);
                         position: relative;
-                        transition: all 0.3s ease;
+                        display: inline-block;
+                        color: var(--black);
+
+                        transition: color 0.3s ease,
+                                    transform 0.3s ease;
+                                    
 
                         &:hover {
-                            color: var(--turquoise);
+                            color: var(--hover-color);
+                            font-weight: 600;
+                            transform: translate(-3px, -2px);
+                        }
 
-                            &::after {
-                                content: '';
-                                position: absolute;
-                                width: 8px;
-                                height: 8px;
-                                background-color: var(--turquoise);
-                                border-radius: 50%;
-                                left: 50%;
-                                bottom: -12px;
-                                transform: translateX(-50%);
-                                box-shadow: 0 0 6px var(--turquoise);
-                            }
+                          
                         }
                     }
                 }
             }
         }
 
+        .social-icons {
+            @include dFlex($jc: flex-end, $ai: center, $g: 12px);
+
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                transition: all 0.3s ease;
+
+                img {
+                    width: 36px;
+                    height: 36px;
+                    object-fit: contain;
+                    filter: brightness(1);
+                    transition: all 0.3s ease;
+                }
+
+                &:hover {
+                    transform: scale(1.1);
+                }
+            }
+        }
+
         svg {
             display: none;
+            width: 48px;
+            height: 48px;
 
             &:hover {
                 cursor: pointer;
-                color: var(--turquoise);
             }
         }
 
@@ -106,7 +108,7 @@ header {
             }
         }
     }
-}
+
 
 dialog {
     position: fixed;
@@ -116,10 +118,10 @@ dialog {
     margin: 0;
     width: 238px;
     height: 252px;
-    background: linear-gradient(45deg, var(--dark) 36%, var(--dark-green) 69%);
+    background: rgba(109, 106, 106, 0.85);
+    border: 2px solid var(--black);
+    box-shadow: 0 4px 24px rgba(24, 24, 24, 0.9);
     border-radius: 30px;
-    border: 1px solid var(--turquoise);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
     z-index: 1001;
     transform: none;
 
@@ -141,57 +143,30 @@ dialog {
                 @include dFlex($fd: column, $jc: flex-start, $ai: unset, $g: 24px);
                 width: 100%;
                 list-style: none;
-                padding-bottom: 24px;
 
                 li {
                     position: relative;
 
                     a {
-                        color: var(--all-h2-color);
                         position: relative;
-                        transition: all 0.3s ease;
+                        color: var(--white);
+                        transition: color 0.3s ease;
+                        outline: none;
 
-                        &:hover {
-                            color: var(--turquoise);
+                        &:focus,
+                        &:focus-visible {
+                            outline: none;
+                            color: var(--white);
 
                             &::after {
-                                content: '';
-                                position: absolute;
-                                width: 8px;
-                                height: 8px;
-                                background-color: var(--turquoise);
-                                border-radius: 50%;
-                                left: 50%;
-                                bottom: -12px;
-                                transform: translateX(-50%);
-                                box-shadow: 0 0 6px var(--turquoise);
+                                display: none;
                             }
                         }
+
+                        &:hover {
+                            color: var(--pink);
+                        }
                     }
-                }
-            }
-        }
-
-        .language-toggle {
-            width: 84px;
-            height: 28px;
-            background-image: url('/assets/img/header/english.svg');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            transition: background-image 0.3s ease;
-            position: relative;
-
-            &:hover {
-                cursor: pointer;
-                background-image: url('/assets/img/header/english_hover.svg');
-            }
-
-            &.german {
-                background-image: url('/assets/img/header/deutsch.svg');
-
-                &:hover {
-                    background-image: url('/assets/img/header/deutsch_hover.svg');
                 }
             }
         }
@@ -199,31 +174,19 @@ dialog {
 }
 
 @media (max-width: 1024px) {
+
     header {
         .header-wrapper {
+
             @include dFlex($fd: row-reverse, $jc: space-between);
 
-            a {
-                img {
-                    content: url("/assets/img/logo_kit/transparent_logo_b_light.png");
-                    height: 48px;
-                    width: 48px;
-                }
-            }
-
             .nav-wrapper {
-                justify-content: flex-end;
-
-                .language-toggle {
-                    display: none;
-                }
-
                 nav {
                     display: none;
                 }
 
                 svg {
-                    display: flex;
+                    display: block;
                 }
             }
         }
@@ -231,6 +194,7 @@ dialog {
 }
 
 @media (max-width: 768px) {
+
     header {
         .header-wrapper {
             padding: 0 24px;
@@ -244,6 +208,7 @@ dialog {
 }
 
 @media (max-width: 480px) {
+
     header {
         .header-wrapper {
             padding: 0 16px;
@@ -257,6 +222,7 @@ dialog {
 }
 
 @media (max-width: 360px) {
+
     dialog {
         width: 200px;
     }

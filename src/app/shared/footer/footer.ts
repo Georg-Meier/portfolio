@@ -1,24 +1,40 @@
-import { Component, inject, Signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { LanguageService } from '../../services/language';
+import { Component,HostListener, inject } from '@angular/core';
+import { ScrollService } from '../../services/scroll.service';
 
-/**
- * Footer Component
- * Handles the footer section functionality including:
- * - Displaying footer content
- * - Multilingual support (German/English)
- * 
- * @author Eugen Birich
- * @version 1.0.0
- */
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
   templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })
 export class Footer {
-  /** Current language signal from LanguageService for multilingual support */
-  public currentLanguage: Signal<'en' | 'de'> = inject(LanguageService).language;
+
+  public scroll = inject(ScrollService);
+  showNavigation = false;
+
+  toggleNavigation(event: Event): void {
+    event.stopPropagation();
+    this.showNavigation = !this.showNavigation;
+  }
+
+   @HostListener('document:click', ['$event'])
+    closeNavigation(event: Event): void {
+        const target = event.target as HTMLElement;
+
+        if (!target.closest('.maps-wrapper')) {
+            this.showNavigation = false;
+        }
+    }
+
+
+  callPhone(event: Event): void {
+    event.stopPropagation();
+    window.location.href = 'tel:+496021123456';
+  }
+
+
+  sendEmail(event: Event): void {
+    event.stopPropagation();
+    window.location.href = 'mailto:main@birich.dev';
+  }
 }

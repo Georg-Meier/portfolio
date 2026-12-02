@@ -1,63 +1,133 @@
 @use '../../../mixin.scss' as *;
 
+
 footer {
     @include dFlex();
+
     width: 100%;
-    @include font-karla(var(--white));
+
+    @include font-karla(var(--all-p-color));
+
+    background: var(--white);
 
     .footer-wrapper {
         @include dFlex($jc: space-between);
-        padding: 40px 80px 40px 80px;
+
+        padding: 40px 80px;
         width: 100%;
         height: 100%;
         max-width: 1920px;
 
-        div {
-            img {
-                width: auto;
-                height: 80px;
-                filter: brightness(1.05);
-                margin-left: -18px;
+        .footer-contact {
 
-                &:hover {
-                    cursor: pointer;
-                    filter: invert(1) hue-rotate(180deg) saturate(2) brightness(1.05);
-                    transform: scale(1.05);
+            @include dFlex($fd: column, $ai: flex-start, $jc: flex-start, $g: 6px);
+
+            a,
+            p,
+            .address-button {
+
+                @include font-fira-code($fs: 1.125rem, $fw: 400, $c: var(--all-p-color));
+
+                margin: 0;
+            }
+
+            a {
+                
+                text-decoration: none;
+                transition: color 0.3s ease, text-shadow 0.3s ease;
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        color: var(--hover-color);
+                        font-weight: 600;
+                        transform: translateX(3px);
+                    }
+                }
+
+                @media (hover: none), (pointer: coarse) {
+                    &:active,
+                    &:focus-visible {
+                        animation: footer-mobile-touch 0.3s ease;
+                    }
+                }
+
+                &:focus,
+                &:focus-visible {
+                    outline: none;
+                    color: var(--letters);
+                    text-shadow: none;
+                }
+            }
+
+            .address-button {
+                display: block;
+                padding: 0;
+                margin: 0;
+                background: none;
+                border: none;
+                text-align: left;
+                cursor: pointer;
+                transition: color 0.3s ease, text-shadow 0.3s ease;
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        color: var(--hover-color);
+                        font-weight: 600;
+                        transform: translateX(3px);
+                    }
+                }
+
+                @media (hover: none), (pointer: coarse) {
+                    &:active,
+                    &:focus-visible {
+                        animation: footer-mobile-touch 0.3s ease;
+                    }
+                }
+
+                &:focus,
+                &:focus-visible {
+                    outline: none;
+                    color: var(--letters);
+                    text-shadow: none;
+                }
+            }
+        }
+
+        .copyright {
+            @include dFlex($fd: column, $ai: flex-end, $jc: center, $g: 12px);
+
+            margin-left: auto;
+
+            .social-icons {
+
+                @include dFlex($jc: flex-end, $ai: center, $g: 12px);
+
+                a {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    transition: transform 0.3s ease;
+
+                    img {
+                        width: 36px;
+                        height: 36px;
+                        filter: brightness(1);
+                        transition: all 0.3s ease;
+                    }
+
+                    &:hover {
+                        transform: scale(1.1);
+                    }
                 }
             }
 
             p {
-                @include font-karla($c: var(--white));
-                margin-bottom: 8px;
-            }
-        }
-
-        p {
-            @include font-fira-code($fs: 1.125rem, $fw: 400, $c: var(--turquoise));
-        }
-
-        .footer-nav {
-            @include dFlex($fd: column, $ai: flex-start, $g: 8px);
-
-            a {
-                position: relative;
-
-                &:hover {
-                    color: var(--turquoise) !important;
-
-                    &::before {
-                        content: '';
-                        position: absolute;
-                        width: 6px;
-                        height: 6px;
-                        background-color: var(--turquoise);
-                        border-radius: 50%;
-                        top: 50%;
-                        left: -10px;
-                        transform: translateY(-50%) rotate(-180deg);
-                        box-shadow: 0 0 6px var(--turquoise);
-                    }
-                }
+                @include font-fira-code($fs: 1.125rem, $fw: 400, $c: var(--letters));
+                margin: 0;
+                text-align: right;
             }
         }
     }
@@ -66,35 +136,19 @@ footer {
 @media (max-width: 1024px) {
     footer {
         .footer-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: auto auto;
-            gap: 24px;
             padding: 24px 80px;
 
-            div {
-                grid-column: 1;
-                grid-row: 1;
-                justify-self: start;
+            .footer-contact {
+                align-items: flex-start;
+            }
+
+            .copyright {
+                margin-left: auto;
+                align-items: flex-end;
 
                 p {
-                    margin-bottom: 0;
+                    text-align: right;
                 }
-            }
-
-            .footer-nav {
-                grid-column: 2;
-                grid-row: 1;
-                justify-self: end;
-                height: 100%;
-                @include dFlex($fd: column, $ai: unset, $jc: flex-end, $g: 8px);
-            }
-
-            >p {
-                grid-column: 1 / -1;
-                grid-row: 2;
-                justify-self: center;
-                text-align: center;
             }
         }
     }
@@ -103,7 +157,33 @@ footer {
 @media (max-width: 768px) {
     footer {
         .footer-wrapper {
-            padding: 16px 24px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+
+            .footer-contact {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+
+                .maps-wrapper {
+                    align-items: center;
+                }
+            }
+
+            .copyright {
+                width: 100%;
+                margin-left: 0;
+                align-items: center;
+
+                p {
+                    text-align: left;
+                }
+            }
         }
     }
 }
@@ -111,7 +191,96 @@ footer {
 @media (max-width: 480px) {
     footer {
         .footer-wrapper {
-            padding: 16px 16px;
+            padding: 16px;
+            gap: 28px;
+
+            .footer-contact {
+
+                a,
+                p,
+                .address-button {
+                    font-size: 1rem;
+                }
+            }
+
+            .copyright {
+                p {
+                    font-size: 1rem;
+                    text-align: left;
+                }
+            }
         }
+    }
+}
+
+.maps-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.navigation-menu {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+    padding: 8px 0;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+
+    a {
+        display: block;
+        padding: 10px 16px;
+
+        @include font-fira-code($fs: 1rem, $fw: 400, $c: var(--letters));
+
+        text-decoration: none;
+        transition: color 0.3s ease, background-color 0.3s ease;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: var(--pink);
+                background-color: transparent;
+            }
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            &:active,
+            &:focus-visible {
+                animation: footer-mobile-touch 0.3s ease;
+            }
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: none;
+            color: var(--letters);
+        }
+    }
+}
+
+@keyframes footer-mobile-touch {
+
+    0% {
+        color: var(--letters);
+        text-shadow: none;
+    }
+
+    50% {
+        color: var(--pink);
+        text-shadow:
+            0 0 8px var(--pink),
+            0 0 16px var(--pink);
+    }
+
+    100% {
+        color: var(--letters);
+        text-shadow: none;
     }
 }
