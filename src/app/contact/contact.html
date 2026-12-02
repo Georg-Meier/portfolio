@@ -38,17 +38,49 @@
                     required [class.invalid]="message.invalid && (message.touched || contactForm.submitted)"></textarea>
             </div>
             <div class="warn-wrapper">
-                <div class="checkbox-wrapper">
-                    <img id="accept-policy" (click)="toggleAcceptPolicy()"
-                        [src]="acceptPolicy ? '/assets/img/contact/square_checked.svg' : '/assets/img/contact/square.svg'"
-                        alt="Square icon to check" />
-                    <p>Ich habe die <a routerLink="/privacy-policy">Datenschutzrichtlinie</a> gelesen und
-                        stimme der Verarbeitung meiner Daten wie beschrieben zu.</p>
-                    
-                </div>
+                
+<div class="checkbox-wrapper">
+
+    <svg
+        id="accept-policy"
+        (click)="toggleAcceptPolicy()"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <rect
+            *ngIf="!acceptPolicy"
+            x="2"
+            y="2"
+            width="20"
+            height="20"
+            rx="3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        />
+
+        <path
+            *ngIf="acceptPolicy"
+            d="M5 12l5 5L19 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        />
+    </svg>
+
+    <p>
+        Ich habe die
+        <a routerLink="/privacy-policy">Datenschutzrichtlinie</a>
+        gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
+    </p>
+
+</div>
+
                 <p class="policy-warning">
                     @if (!acceptPolicy && contactForm.submitted) {
-                    Bitte akzeptieren Sie die Datenschutzrichtlinie.' 
+                    Bitte akzeptieren Sie die Datenschutzrichtlinie. 
                     }
                 </p>
             </div>
@@ -60,12 +92,27 @@
                 }
             </button>
             @if (emailSent) {
-            <div class="success-message">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 6L9 17L4 12" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <p>Nachricht erfolgreich gesendet! Ich melde mich bald bei Ihnen.</p>
-            </div>
+            
+<div class="success-message">
+    <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <path
+            d="M20 6L9 17L4 12"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+    </svg>
+
+    <p>Nachricht erfolgreich gesendet! Ich melde mich bald bei Ihnen.</p>
+</div>
+
             }
             @if (emailError) {
             <div class="error-message">

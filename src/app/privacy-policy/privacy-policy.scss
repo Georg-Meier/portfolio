@@ -3,50 +3,120 @@
 section {
     min-height: calc(100vh - 220px);
     width: 100%;
-    background: linear-gradient(45deg, var(--dark) 36%, var(--dark-green) 69%);
+    background: var(--light-pink);
     @include dFlex($fd: column);
 
     .privacy-policy-wrapper {
         @include dFlex($fd: column);
+        
         padding: 120px 80px 0 80px;
         max-width: 1920px;
 
         .arrow {
+            width: 60px;
+            height: 60px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            z-index: 1000;
+
+            color: #000000;
+            text-decoration: none;
+
             cursor: pointer;
-            display: none;
-            width: 32px;
-            height: 32px;
+
+            transition: color 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+
+            // Button selbst zentrieren
+            align-self: center;
+
+            svg {
+                display: block;
+
+                width: 48px;
+                height: 48px;
+
+                pointer-events: none;
+            }
+
+            
 
             &:hover {
-                color: var(--turquoise);
+                color: var(--hover-color);
+                transform: translateY(-6px);
+                filter: drop-shadow( var(--hover-color));
+
+                &::after {
+                    content: '';
+
+                    position: absolute;
+
+                    width: 8px;
+                    height: 8px;
+
+                    background-color: var(--hover-color);
+
+                    border-radius: 50%;
+
+                    left: 50%;
+                    bottom: -12px;
+
+                    transform: translateX(-50%);
+
+                    box-shadow:
+                        0 0 6px var(--pink);
+                }
             }
         }
+   
+        h2 {
+            align-self: center;
+            text-align: center;
+
+        }
+        
+
 
         .privacy-policy-content {
             @include dFlex($fd: column, $ai: flex-start);
             padding: 0px 80px 0 80px;
 
+            
+
             h3 {
-                @include font-karla($fs: 1.25rem, $fw: 700, $c: var(--white));
+                @include font-karla($fs: 1.25rem, $fw: 700, $c: var(--black));
             }
 
             ul {
-                @include font-karla($fs: 1rem, $fw: 400, $c: var(--turquoise));
+                @include font-karla($fs: 1rem, $fw: 400, $c: var(--black));
                 padding: 24px;
             }
 
             p {
-                @include font-karla($fs: 1rem, $fw: 400, $c: var(--turquoise));
+                @include font-karla($fs: 1rem, $fw: 400, $c: var(--black));
                 padding-bottom: 24px;
             }
 
             a {
-                color: var(--white);
-                transition: all 0.3s ease;
+                color: var(--all-p-color);
+                font-weight: 700;
+                text-decoration: underline;
+                text-decoration-thickness: 2px;
+                text-underline-offset: 4px;
+
+                display: inline-block;
+                
+                transition: color 0.3s ease,
+                            transform 0.3s ease,
+                            text-shadow 0.3s ease;
 
                 &:hover {
-                    color: var(--turquoise);
-                    text-shadow: 0 0 10px var(--turquoise), 0 0 20px var(--turquoise);
+                        color: var(--hover-color);
+    transform: translateX(6px);
+    text-shadow:  var(--hover-color);
                 }
             }
 

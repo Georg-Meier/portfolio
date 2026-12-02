@@ -1,7 +1,7 @@
 <section>
     <div class="privacy-policy-wrapper">
-        <a class="arrow" routerLink="/">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <a class="arrow" routerLink="/" fragment="contact" aria-label="Zurück zum Kontaktbereich">
+            <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <mask id="mask0_78988_2857" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="32"
                     height="32">
                     <rect width="32" height="32" fill="#D9D9D9" />
@@ -13,53 +13,6 @@
                 </g>
             </svg>
         </a>
-        @if (currentLanguage() === 'en') {
-        <h2>Privacy Policy</h2>
-        <div class="privacy-policy-content">
-            <h3>Information</h3>
-            <p>
-                This website respects your privacy and is committed to protecting your personal data. This privacy
-                notice
-                will inform you about how I look after your personal data when you visit my website and tell you about
-                your privacy rights.
-            </p>
-            <h3>Data Collection</h3>
-            <p>
-                When you visit this website, my web server automatically collects certain information such as your IP
-                address,
-                browser type, operating system, and the pages you visit. This information is used solely for technical
-                purposes
-                to ensure the proper functioning of the website.
-            </p>
-            <h3>Cookies</h3>
-            <p>
-                This website may use cookies to enhance your browsing experience. Cookies are small text files stored on
-                your
-                device. You can control cookie settings through your browser preferences.
-            </p>
-            <h3>Contact Forms</h3>
-            <p>
-                If you contact me via email or contact forms, the data you provide (name, email address, message
-                content)
-                will be stored solely for the purpose of processing your inquiry and potential follow-up communication.
-                The legal basis for this processing is your consent according to Article 6(1)(a) GDPR.
-            </p>
-            <h3>Data Retention</h3>
-            <p>
-                Your personal data will be deleted as soon as the purpose for which it was collected no longer applies,
-                typically after your inquiry has been fully processed and no further communication is required.
-            </p>
-            <h3>Your Rights</h3>
-            <p>
-                Under the General Data Protection Regulation (GDPR), you have the right to access, rectify, erase, or
-                restrict
-                the processing of your personal data. You can withdraw your consent at any time by contacting me.
-                You also have the right to lodge a complaint with a supervisory authority if you believe your data
-                protection rights have been violated. For any privacy-related questions or to exercise your rights,
-                please contact me at <a href="mailto:info@birich.it">info@birich.it</a>.
-            </p>
-        </div>
-        } @else {
         <h2>Datenschutzerklärung</h2>
         <div class="privacy-policy-content">
             <h3>Information</h3>
@@ -90,6 +43,16 @@
                 und möglicher Folgekommunikation gespeichert. Die Rechtsgrundlage für diese Verarbeitung ist Ihre
                 Einwilligung gemäß Artikel 6 Absatz 1 lit. a DSGVO.
             </p>
+            <h3>Google Maps</h3>
+            <p>
+                Diese Website enthält Links zu Google Maps, über die Sie den Standort oder die Anfahrt aufrufen können.
+                Es ist keine Google-Maps-Karte direkt in diese Website eingebettet. Erst wenn Sie einen dieser Links
+                öffnen, wird eine Verbindung zu Google hergestellt. Dabei können insbesondere Ihre IP-Adresse,
+                Browser- und Gerätedaten sowie die aufgerufene Adresse an Google übermittelt und von Google zu eigenen
+                Zwecken verarbeitet werden. Dabei kann Google auch Cookies oder vergleichbare Tracking-Technologien
+                einsetzen. Auf die weitere Verarbeitung Ihrer Daten durch Google habe ich keinen Einfluss. Weitere
+                Informationen finden Sie in der Datenschutzerklärung von Google.
+            </p>
             <h3>Speicherung von Daten</h3>
             <p>
                 Ihre personenbezogenen Daten werden gelöscht, sobald der Zweck, zu dem sie erhoben wurden, nicht mehr
@@ -107,9 +70,8 @@
                 Sie haben auch das Recht, bei einer Aufsichtsbehörde Beschwerde einzulegen, wenn Sie der Meinung sind,
                 dass
                 Ihre Datenschutzrechte verletzt wurden. Bei Fragen zum Datenschutz oder zur Ausübung Ihrer Rechte
-                kontaktieren Sie mich bitte unter <a href="mailto:info@birich.it">info@birich.it</a>.
+                kontaktieren Sie mich bitte unter <a href="mailto:main@birich.dev">main@birich.dev</a>.
             </p>
         </div>
-        }
     </div>
 </section>

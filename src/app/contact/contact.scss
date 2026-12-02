@@ -96,30 +96,47 @@ section {
                 padding-top: 24px;
 
                 .checkbox-wrapper {
+
+          
+
+
                     @include dFlex($ai: center, $g: 12px);
 
-                    img {
-                        cursor: pointer;
-    transition: opacity 0.3s ease;
+                    
+#accept-policy {
+    color: var(--all-p-color);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.3s ease, transform 0.3s ease;
 
     &:hover {
-        opacity: 0.7;
-                        }
-                    }
+        color: var(--hover-color);
+        transform: scale(1.12);
+    }
+}
+
 
                     p {
                         @include font-karla($fs: 1rem, $fw: 400, $c: var(--all-p-color));
 
                         a {
-                            @include font-fira-code($fs: 1rem, $fw: 400, $c: var(--all-p-color));
+                            @include font-fira-code($fs: 1rem, $fw: 700, $c: var(--all-p-color));
                             cursor: pointer;
+                            display: inline-block;
+
+                            text-decoration: underline;
+                            text-decoration-thickness: 2px;
+                            text-underline-offset: 4px;
+
+                             transition:
+                                            color 0.3s ease,
+                                            transform 0.3s ease,
+                                            text-shadow 0.3s ease;
 
                             &:hover {
-                                color: var(--white);
-                                text-decoration: underline;
-                                text-decoration-color: brown;
-                                text-underline-offset: 4px;
-                                text-decoration-thickness: 2px;
+                                color: var(--hover-color);
+                                
+                                text-shadow:var(--hover-color);
                             }
                         }
                     }
@@ -132,11 +149,11 @@ section {
             }
 
             button {
-    margin: 16px auto 80px auto;
-    display: block;
-    background-color: white;
-    border: 1px solid var(--all-h1-color);
-    transition: background-color 0.3s ease;
+                        margin: 16px auto 80px auto;
+                        display: block;
+                        background-color: white;
+                        border: 1px solid var(--all-h1-color);
+                        transition: background-color 0.3s ease;
 
     @include font-karla($fs: 1rem, $fw: 700, $c: var(--all-h1-color));
 
@@ -176,9 +193,17 @@ section {
                 animation: fadeInUpCenter 0.5s ease-out;
                 width: 100%;
 
-                svg {
-                    flex-shrink: 0;
-                }
+                
+svg {
+    flex-shrink: 0;
+    color: var(--all-p-color);
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: var(--hover-color);
+    }
+}
+
 
                 p {
                     @include font-karla($fs: 1rem, $fw: 400, $c: var(--all-p-color));
@@ -392,3 +417,4 @@ section {
         }
     }
 }
+
