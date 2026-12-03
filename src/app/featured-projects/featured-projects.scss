@@ -1,9 +1,25 @@
 @use '../../mixin.scss' as *;
 
+
 section {
     @include dFlex();
     width: 100%;
     @include font-karla(var(--white));
+
+
+
+
+    p {
+        color: var(--all-p-color);
+    }
+
+    h3 {
+        color: var(--all-h3-color);
+    }
+
+    h4 {
+        color: var(--all-h4-color);
+    }
 
     .featured-projects-wrapper {
         @include dFlex($jc: center, $fd: column, $ai: center);
@@ -13,14 +29,144 @@ section {
         max-width: 1920px;
         text-align: center;
 
-        h4 {
-            @include font-karla($fs: 1.5rem, $fw: 700, $c: var(--all-h4-color));
+        .pricing-section {
+            width: 100%;
+            max-width: 900px;
+
+            .pricing-intro {
+                margin-bottom: 48px;
+            }
+
+            .pricing-card {
+                width: 100%;
+                max-width: 650px;
+                margin: 0 auto;
+                padding: 48px 40px;
+                border-radius: 16px;
+                background: var(--all-pricing-card-bg);
+
+                .pricing-header {
+                    text-align: left;
+                    align-items: flex-start;
+    
+                    margin-bottom: 32px;
+
+                    .pricing-label {
+                        h3,
+                        h4 {
+                            text-align: left;
+                            width: 100%;
+                        }
+                        @include font-karla(
+                            $fs: 13px,
+                            $fw: 600,
+                            $c: var(--all-pricing-label-color)
+                        );
+                        display: inline-block;
+                        padding: 8px 15px;
+                        border-radius: 30px;
+                        background: rgba(46, 160, 100, 0.12);
+                        margin-bottom: 16px;
+                    }
+                }
+
+                .pricing-price {
+                    margin-bottom: 32px;
+
+                    .price {
+                        font-size: 3rem;
+                        font-weight: 700;
+                    }
+
+                    .price-period {
+                        font-size: 1.2rem;
+                    }
+                }
+
+                .pricing-divider {
+                    width: 100%;
+                    height: 1px;
+                    background: var(--all-pricing-divider-color);
+                    margin: 32px 0;
+                }
+
+                .pricing-features {
+                    
+                    text-align: left;
+
+                    ul {
+                        list-style: none;
+                        padding: 0;
+
+                        li {color: var(--all-p-color);
+                            span.check-icon {
+                            color: green !important;
+                            margin-right: 10px;
+                            }
+                        }
+                    }
+
+                    .check-icon {
+                        color: var(--all-pricing-label-color);
+                        margin-right: 10px;
+                    }
+                }
+
+                .pricing-extra,
+                .pricing-footer {
+                    margin-top: 32px;
+                    text-align: left;
+                }
+
+                .pricing-conditions {
+                    margin-top: 32px;
+                    text-align: left;
+
+                    .condition {
+                        span {
+                                color: var(--all-p-color);
+                        }
+
+                        .condition-icon {
+                                            color: green;
+                                            margin-right: 10px;
+                        }
+
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 12px;
+                    }
+                }
+            }
+
+            .pricing-bottom-text {
+                margin-top: 40px;
+            }
         }
 
-        span {
-            max-width: 456px;
-            @include font-karla($fs: 1.125rem, $fw: 400);
-            padding-bottom: 34px;
+        .projects-showcase {
+            width: 100%;
+            margin-top: 80px;
+
+    h2 {
+        color: var(--all-h2-color);
+        margin-bottom: 32px;
+    }
+
+            > span {
+                max-width: 456px;
+                @include font-karla($fs: 1.125rem, $fw: 400);
+                padding-bottom: 34px;
+            }
+        }
+
+        h4 {
+            @include font-karla(
+                $fs: 1.5rem,
+                $fw: 700,
+                $c: var(--all-h4-color)
+            );
         }
 
         .portfolio-info-wrapper {
@@ -69,16 +215,20 @@ section {
                 @include dFlex($fd: column, $ai: center, $g: 16px);
                 border-top: brown solid 1px;
                 width: 70%;
-                padding: 40px 32px 40px 32px;
+                padding: 40px 32px;
                 text-align: center;
                 transition: background-color 0.3s ease;
 
-                &:hover{
+                &:hover {
                     background-color: #e8dfd2;
                 }
 
                 h3 {
-                    @include font-fira-code($fs: 1.5rem, $fw: 700, $c: var(--all-h3-color));
+                    @include font-fira-code(
+                        $fs: 1.5rem,
+                        $fw: 700,
+                        $c: var(--all-h3-color)
+                    );
                 }
 
                 .work-sets {
@@ -157,32 +307,45 @@ section {
         .featured-projects-wrapper {
             padding: 24px 24px 56px 24px;
 
-            span {
-                @include font-karla($fs: 1rem);
+            .pricing-section {
+                .pricing-card {
+                    padding: 32px 20px;
+
+                    .pricing-price {
+                        .price {
+                            font-size: 2.5rem;
+                        }
+                    }
+                }
             }
 
             .portfolio-info-wrapper {
                 .portfolio-left {
                     @include dFlex($fd: column, $ai: flex-start, $g: 16px);
-                    padding: 28px 0 28px 0;
+                    padding: 28px 0;
                 }
             }
 
             .block {
                 .block-left {
                     @include dFlex($fd: column, $ai: flex-start, $g: 16px);
-                    padding: 28px 0 28px 0;
+                    padding: 28px 0;
                 }
             }
         }
     }
 }
 
-@media (max-width: 480px),
-(pointer: coarse) {
+@media (max-width: 480px) {
     section {
         .featured-projects-wrapper {
             padding: 24px 16px 56px 16px;
+
+            .pricing-section {
+                .pricing-card {
+                    padding: 28px 16px;
+                }
+            }
         }
     }
 }

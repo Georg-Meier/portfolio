@@ -1,18 +1,137 @@
+
+
 <section>
     <div class="featured-projects-wrapper">
-        
-        <h2>So könnte Ihre Homepage aussehen</h2>
-    
-        
-        <div class="block">
-            <div (click)="overlay.openDialog(1)" class="block-left">
-                <h3>Vorstellungswebseite</h3>
-                <div class="work-sets">
-                    
+
+        <div class="pricing-section">
+
+            <div class="pricing-intro">
+                <h2>Transparent. Fair. Ohne Entwicklungskosten.</h2>
+                <h4>
+                    Sie möchten eine professionelle Webseite, ohne direkt
+                    hohe Anfangsinvestitionen tätigen zu müssen?
+                    Wir machen es möglich.
+                </h4>
+            </div>
+
+            <div class="pricing-card">
+
+                <div class="pricing-top">
+
+                    <div class="pricing-header">
+                        <h2>Unser Komplettpaket</h2>
+
+                        <h4>Ihre Webseite. Unser Rundum-Service.</h4>
+
+                        <h4>
+                            Individuelle Webentwicklung ohne einmalige
+                            Entwicklungskosten.
+                        </h4>
+                    </div>
+
+                    <div class="pricing-price">
+                        <span class="price" style="color: green;">40 €</span>
+                        <span class="price-period" style="color: green;">/ Monat</span>
+                        <p>Ab Veröffentlichung Ihrer Webseite</p>
+                    </div>
+
                 </div>
+
+                <div class="pricing-divider"></div>
+
+                <div class="pricing-details">
+
+                    <div class="pricing-features">
+                        <h4>Das ist alles inklusive:</h4>
+
+                        <ul>
+                            <li><span class="check-icon">✓</span> Hosting und Serverkosten</li>
+                            <li><span class="check-icon">✓</span> Eigene Domain</li>
+                            <li><span class="check-icon">✓</span> Wartung und technische Updates</li>
+                            <li><span class="check-icon">✓</span> Technischer Support</li>
+                            <li><span class="check-icon">✓</span> Kleinere Änderungen an Ihrer Webseite</li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-extra">
+                        <h4>Individuelle Wünsche?</h4>
+
+                        <p>
+                            Größere Umbauten, neue Funktionen und umfangreichere
+                            Anpassungen bieten wir Ihnen gerne nach individueller
+                            Vereinbarung an.
+                        </p>
+                    </div>
+
                 </div>
+
+                <div class="pricing-conditions">
+
+                    <div class="condition">
+                        <span class="condition-icon">✓</span>
+                        <span>Keine einmaligen Entwicklungskosten</span>
+                    </div>
+
+                    <div class="condition">
+                        <span class="condition-icon">✓</span>
+                        <span>Monatlich kündbar</span>
+                    </div>
+
+                    <div class="condition">
+                        <span class="condition-icon">✓</span>
+                        <span>Keine langfristige Vertragsbindung</span>
+                    </div>
+
+                </div>
+
+                <div class="pricing-footer">
+                    <p>
+                        <strong>Gut zu wissen:</strong>
+                        Bei einer Kündigung wird Ihre Webseite von unseren
+                        Servern entfernt und ist anschließend nicht mehr online.
+                        Die Domain verbleibt bei uns.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pricing-bottom-text">
+                <h3>Sie konzentrieren sich auf Ihr Geschäft.</h3>
+                <p>Wir kümmern uns um Ihre Webseite.</p>
+            </div>
+
         </div>
+
+        <div class="projects-showcase">
+
+            <div class="projects-intro">
+                <h2>So könnte Ihre Homepage aussehen</h2>
+            </div>
+
+            <div class="projects-list">
+
+                <div class="block">
+
+                    <div
+                        (click)="overlay.openDialog(1)"
+                        class="block-left">
+
+                        <div class="project-info">
+                            <h3>Vorstellungswebseite</h3>
+
+                            <div class="work-sets">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-           
+
     <app-overlay #overlay></app-overlay>
 </section>
