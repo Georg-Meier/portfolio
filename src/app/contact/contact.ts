@@ -43,6 +43,19 @@ export class Contact implements AfterViewInit {
   private emailValidationService = inject(EmailValidationService);
   private placeholderService = inject(PlaceholderService);
   private emailService = inject(EmailService);
+  
+private showValidationError(message: string): void {
+
+  this.validationError = true;
+  this.validationErrorMessage = message;
+
+  setTimeout(() => {
+    this.validationError = false;
+    this.validationErrorMessage = '';
+  }, 5000);
+
+}
+
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
 
@@ -58,6 +71,7 @@ export class Contact implements AfterViewInit {
   emailError: boolean = false;
   emailErrorMessage: string = '';
   validationError: boolean = false;
+  validationErrorMessage: string = '';
   emailValidationError: boolean = false;
   emailValidationMessage: string = '';
 
@@ -65,43 +79,145 @@ export class Contact implements AfterViewInit {
    * Handles form submission for contact form
    * @param ngForm - Angular form reference containing form data and validation state
    */
-  onSubmit(ngForm: NgForm) {
-    this.resetFeedbackStates();
-    
-    if (!this.handleEmailValidation()) return;
-    if (!this.handleFormValidation(ngForm)) return;
-    
-    this.sendEmail(ngForm);
+  
+onSubmit(ngForm: NgForm) {
+
+  this.resetFeedbackStates();
+
+  if (!this.handleFormValidation(ngForm)) {
+    return;
   }
+
+  if (!this.handleEmailValidation()) {
+    return;
+  }
+
+  this.sendEmail(ngForm);
+}
+
 
   /**
    * Validates email and handles validation errors
    * @returns true if email is valid, false otherwise
    */
-  private handleEmailValidation(): boolean {
-    const emailValidation = this.emailValidationService.validateEmailDetailed(this.contactData.email, this.currentLanguage);
-    
-    if (!emailValidation.isValid) {
-      this.showEmailValidationError(emailValidation.hasError, emailValidation.errorMessage);
-      return false;
-    }
-    
-    return true;
+  
+private handleEmailValidation(): boolean {
+
+  const email = this.contactData.email.trim();
+
+  let errorMessage = '';
+
+  // Kein @-Zeichen vorhanden
+  if (!email.includes('@')) {
+    errorMessage = 'Bitte geben Sie eine gültige E-Mail-Adresse ein. Das @-Zeichen fehlt.';
   }
+
+  // Mehrere @-Zeichen
+  else if ((email.match(/@/g) || []).length !== 1) {
+    errorMessage = 'Bitte überprüfen Sie Ihre E-Mail-Adresse. Sie darf nur ein @-Zeichen enthalten.';
+  }
+
+  // Kein Text vor dem @-Zeichen
+  else if (email.startsWith('@')) {
+    errorMessage = 'Bitte geben Sie einen Namen vor dem @-Zeichen ein.';
+  }
+
+  // Keine Domain nach dem @-Zeichen
+  else if (email.endsWith('@')) {
+    errorMessage = 'Bitte geben Sie eine gültige Domain nach dem @-Zeichen ein.';
+  }
+
+  // Keine gültige Domain-Endung
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    errorMessage = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+  }
+
+  if (errorMessage) {
+    this.showEmailValidationError(true, errorMessage);
+    return false;
+  }
+
+  // Zusätzliche Prüfung durch deinen EmailValidationService
+  const emailValidation =
+    this.emailValidationService.validateEmailDetailed(email);
+
+  if (!emailValidation.isValid) {
+    this.showEmailValidationError(
+      emailValidation.hasError,
+      emailValidation.errorMessage
+    );
+    return false;
+  }
+
+  return true;
+}
+
 
   /**
    * Validates form and handles validation errors
    * @param ngForm - Angular form reference to validate
    * @returns true if form is valid, false otherwise
    */
-  private handleFormValidation(ngForm: NgForm): boolean {
-    if (!this.validateForm(ngForm)) {
-      this.showFormValidationError();
-      return false;
-    }
-    
-    return true;
+  
+
+private handleFormValidation(ngForm: NgForm): boolean {
+
+  const nameFilled = !!this.contactData.name.trim();
+  const emailFilled = !!this.contactData.email.trim();
+  const messageFilled = !!this.contactData.message.trim();
+
+  const policyAccepted = this.acceptPolicy;
+
+  // Alle drei Felder leer
+  if (!nameFilled && !emailFilled && !messageFilled) {
+
+    this.showValidationError(
+      policyAccepted
+        ? 'Bitte füllen Sie alle Felder aus.'
+        : 'Bitte füllen Sie alle Felder aus und akzeptieren Sie die Datenschutzbestimmungen.'
+    );
+
+    return false;
   }
+
+  // Name und Nachricht ausgefüllt, aber E-Mail fehlt
+  if (nameFilled && !emailFilled && messageFilled) {
+
+    this.showValidationError(
+      policyAccepted
+        ? 'Bitte geben Sie Ihre E-Mail an.'
+        : 'Bitte geben Sie Ihre E-Mail an und akzeptieren Sie die Datenschutzbestimmungen.'
+    );
+
+    return false;
+  }
+
+  // Mindestens ein Feld fehlt
+  if (!nameFilled || !emailFilled || !messageFilled) {
+
+    this.showValidationError(
+      policyAccepted
+        ? 'Bitte füllen Sie alle Felder aus.'
+        : 'Bitte füllen Sie alle Felder aus und akzeptieren Sie die Datenschutzbestimmungen.'
+    );
+
+    return false;
+  }
+
+  // Alle Felder ausgefüllt, Datenschutz fehlt
+  if (!policyAccepted) {
+
+    this.showValidationError(
+      'Bitte akzeptieren Sie die Datenschutzbestimmungen.'
+    );
+
+    return false;
+  }
+
+  // Alles korrekt
+  return true;
+}
+
 
   /**
    * Shows email validation error with timeout
@@ -122,21 +238,26 @@ export class Contact implements AfterViewInit {
    * Shows form validation error with timeout
    */
   private showFormValidationError(): void {
-    this.validationError = true;
-    setTimeout(() => { this.validationError = false; }, 5000);
-  }
+  this.validationError = true;
+
+  setTimeout(() => {
+    this.validationError = false;
+    this.validationErrorMessage = '';
+  }, 5000);
+}
 
   /**
    * Resets all feedback states to initial values
    */
   private resetFeedbackStates(): void {
     this.emailSent = false;
-    this.emailError = false;
-    this.emailErrorMessage = '';
-    this.validationError = false;
-    this.emailValidationError = false;
-    this.emailValidationMessage = '';
-  }
+  this.emailError = false;
+  this.emailErrorMessage = '';
+  this.validationError = false;
+  this.validationErrorMessage = '';
+  this.emailValidationError = false;
+  this.emailValidationMessage = '';
+}
 
   /**
    * Validates the form data and policy acceptance

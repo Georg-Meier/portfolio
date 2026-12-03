@@ -18,18 +18,18 @@ export class PlaceholderService {
     private readonly BREAKPOINT_WIDTH = 420;
 
     private originalPlaceholders = {
-        nameEn: 'Your Name goes here',
-        nameEnError: 'Oops! it seems your name is missing',
+        nameEn: 'Bitte geben Sie Ihren Namen ein.',
+        nameEnError: 'Bitte geben Sie Ihren Namen ein.',
         nameDe: 'Ihr Name hier eingeben',
         nameDeError: 'Hoppla! es scheint, als ob Ihr Name fehlt',
-        emailEn: 'yourmail@email.com',
-        emailEnError: 'Hoppla! your email is required',
+        emailEn: 'Bitte geben Sie Ihre E-Mail ein.',
+        emailEnError: 'Bitte geben Sie Ihre E-Mail ein.',
         emailDe: 'deinemail@email.de',
         emailDeError: 'Hoppla! Ihre E-Mail ist erforderlich',
-        messageEn: 'Hello Eugen, I am interested in...',
-        messageEnError: 'What do you need to develop?',
-        messageDe: 'Hallo Eugen, ich interessiere mich für...',
-        messageDeError: 'Was müssen Sie entwickeln?'
+        messageEn: 'Bitte geben Sie Ihre Nachricht ein.',
+        messageEnError: 'Bitte geben Sie Ihre Nachricht ein.',
+        messageDe: 'Ihre Nachricht hier eingeben',
+        messageDeError: 'Hoppla! Ihre Nachricht ist erforderlich'
     };
 
     private shortPlaceholders = {
