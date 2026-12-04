@@ -1,3 +1,4 @@
+
 <section>
     <div class="about-me-wrapper">
 
@@ -8,58 +9,126 @@
         <div class="about-me-content">
 
             <div class="profile-picture-container">
-                <img class="bg-decor" src="/assets/img/about_me/picture_background.svg" alt="Striped background">
-                <img class="profile-picture" src="/assets/img/about_me/profile.jpg" alt="Profile Picture" />
+                <img
+                    class="bg-decor"
+                    src="/assets/img/about_me/picture_background.svg"
+                    alt="Striped background"
+                >
+
+                <img
+                    class="profile-picture"
+                    src="/assets/img/about_me/profile.jpg"
+                    alt="Profile Picture"
+                >
             </div>
 
             <div class="profile-info-container">
-               <div class="profile-info">
-                <h2>Über uns</h2>
-                <p>
-                    Eugen Birich und Georg Meier
-                    – zwei angehende Webentwickler 
-                    mit unterschiedlichen fachlichen Hintergründen und einem 
-                    gemeinsamen Ziel: Unternehmen und Selbstständige bei ihrem 
-                    digitalen Auftritt zu unterstützen.
-                    <br>
-                    Dabei realisieren sie skalierbare APIs und
-                    verbinden Frontend und Backend zu durchgängigen, effizienten Lösungen.
-                    <br>
-                    <br>
-                    Unser Fokus liegt auf sauberer Architektur,
-                    verständlichem Code und der Entwicklung nutzerzentrierter Anwendungen 
-                    im agilen Umfeld.
-                    <br>
-                    <br>
-                    Eugen Birich hat erfolgreich eine Weiterbildung zum Webentwickler 
-                    abgeschlossen. Dabei hat er umfangreiche Kenntnisse in modernen 
-                    Programmiersprachen und Technologien wie html, CSS, JavaScript, Materialdesign,
-                    TypeScript, Angular, Firebase, Supabase, Git, REST API, Gedränge, Python, Django, 
-                    DRF, Linux, Redis, SQL, PostgreSQL, Docker und Cloud Computing erworben und wendet 
-                    diese in praktischen Projekten an.
-                    <br>
-                    <br>
-                    Georg Meier studiert Informatik und beschäftigt sich im Rahmen seines 
-                    Studiums umfassend mit Informationstechnologie, Softwareentwicklung und 
-                    modernen IT-Systemen.
-                    <br>
-                    <br>
-                    Durch unsere unterschiedlichen Erfahrungen und Kenntnisse ergänzen wir 
-                    uns gegenseitig und verbinden theoretisches Wissen mit praktischer Umsetzung.
-                </p>
-                <div>
-                    <img src="/assets/img/about_me/pin_icon.svg" alt="Map Pin Icon">
+                <div class="profile-info">
+
+                    <div class="profile-title-row">
+                        <h2>Über uns</h2>
+                    </div>
+
                     <p>
-                        Unser Firmensitz befindet sich in Büdingen,
-                        in der Nähe von Gelnhausen und Frankfurt am Main.
-                        Wir arbeiten flexibel und bieten sowohl Remote-Zusammenarbeit
-                        als auch persönliche Termine vor Ort an.
+                        Eugen Birich und Georg Meier – zwei angehende Webentwickler
+                        mit unterschiedlichen fachlichen Hintergründen und einem
+                        gemeinsamen Ziel: Unternehmen und Selbstständige bei ihrem
+                        digitalen Auftritt zu unterstützen.
+
+                        <br><br>
+
+                        Dabei realisieren wir skalierbare APIs und verbinden
+                        Frontend und Backend zu durchgängigen, effizienten Lösungen.
+
+                        <br><br>
+
+                        Unser Fokus liegt auf sauberer Architektur,
+                        verständlichem Code und der Entwicklung nutzerzentrierter
+                        Anwendungen im agilen Umfeld.
+
+                        <br><br>
+
+                        Eugen Birich hat erfolgreich eine Weiterbildung zum
+                        Webentwickler abgeschlossen. Dabei hat er umfangreiche
+                        Kenntnisse in modernen Programmiersprachen und Technologien
+                        wie HTML, CSS, JavaScript, Material Design, TypeScript,
+                        Angular, Firebase, Supabase, Git, REST API, Python, Django,
+                        DRF, Linux, Redis, SQL, PostgreSQL, Docker und Cloud Computing
+                        erworben und wendet diese in praktischen Projekten an.
+
+                        <br><br>
+
+                        Georg Meier studiert Informatik und beschäftigt sich im
+                        Rahmen seines Studiums umfassend mit Informationstechnologie,
+                        Softwareentwicklung und modernen IT-Systemen.
+
+                        <br><br>
+
+                        Durch unsere unterschiedlichen Erfahrungen und Kenntnisse
+                        ergänzen wir uns gegenseitig und verbinden theoretisches
+                        Wissen mit praktischer Umsetzung.
                     </p>
-                   
+
+                    <!-- Standort und Navigation -->
+                    <div class="location-info">
+
+                        <div
+                            class="maps-wrapper"
+                            (click)="$event.stopPropagation()"
+                        >
+                            <button
+                                class="maps-link"
+                                type="button"
+                                (click)="toggleNavigation($event)"
+                                aria-label="Navigation auswählen"
+                                [attr.aria-expanded]="showNavigation"
+                                aria-haspopup="true"
+                            >
+                                <img
+                                    class="google-maps-icon"
+                                    src="/assets/img/about_me/google.map.logo.jpg"
+                                    alt="Google Maps"
+                                >
+                            </button>
+
+                            @if (showNavigation) {
+                                <div class="navigation-menu">
+
+                                    <a
+                                        href="https://www.google.com/maps/dir/?api=1&destination=B%C3%BCdingen%2C+Deutschland"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        (click)="closeNavigationMenu()"
+                                    >
+                                        Google Maps
+                                    </a>
+
+                                    <a
+                                        href="https://maps.apple.com/?q=B%C3%BCdingen%2C%20Deutschland"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        (click)="closeNavigationMenu()"
+                                    >
+                                        Apple Karten
+                                    </a>
+
+                                </div>
+                            }
+                        </div>
+
+                        <p>
+                            Unser Firmensitz befindet sich in Büdingen,
+                            in der Nähe von Gelnhausen und Frankfurt am Main.
+                            Wir arbeiten flexibel und bieten sowohl
+                            Remote-Zusammenarbeit als auch persönliche Termine
+                            vor Ort an.
+                        </p>
+
+                    </div>
+
                 </div>
             </div>
-        </div>
+
         </div>
     </div>
-    
 </section>

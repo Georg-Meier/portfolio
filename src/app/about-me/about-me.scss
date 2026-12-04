@@ -1,3 +1,4 @@
+
 @use '../../mixin.scss' as *;
 
 section {
@@ -15,198 +16,260 @@ section {
             width: 100%;
             text-align: center;
 
-            h1 {@include font-karla($fs: 4rem,$fw: 700,$c: var(--all-h1-color));}
-}
-
-        .about-me-content {@include dFlex($jc: space-between, $ai: flex-start, $g: 80px);
-                            width: 100%;
-                            
-
-
-        .profile-picture-container {
-            position: relative;
-            height: 100%;
-            display: flex;
-
-            img {
-                height: 100%;
-                width: 100%;
-                max-width: 568px;
-                max-height: 568px;
-                border-radius: 30px;
-            }
-
-            .bg-decor {
-                height: 100%;
-                width: 100%;
-                max-height: 568px;
-                max-width: 568px;
-                z-index: 1;
-            }
-
-            .profile-picture {
-                position: absolute;
-                top: 0;
-                left: 0;
-                z-index: 2;
-                
-                }
+            h1 {
+                @include font-karla(
+                    $fs: 4rem,
+                    $fw: 700,
+                    $c: var(--all-h1-color)
+                );
             }
         }
 
+        .about-me-content {
+            @include dFlex($jc: space-between, $ai: flex-start, $g: 80px);
+            width: 100%;
 
+            .profile-picture-container {
+                position: relative;
+                height: 100%;
+                display: flex;
 
-        .profile-info-container {
-            @include dFlex($ai: flex-start, $fd: column, $g: 20px);
-            padding-top: 0;
+                img {
+                    height: 100%;
+                    width: 100%;
+                    max-width: 568px;
+                    max-height: 568px;
+                    border-radius: 30px;
+                }
 
-            h1 {@include font-karla($fs: 4rem, $fw: 700, $c: var(--all-h1-color));}
+                .bg-decor {
+                    height: 100%;
+                    width: 100%;
+                    max-height: 568px;
+                    max-width: 568px;
+                    z-index: 1;
+                }
 
-            h2 {color: var(--all-h1-color);}
+                .profile-picture {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 2;
+                }
+            }
 
-            h4 {@include font-karla($fs: 1.5rem, $fw: 700, $c: var(--all-h4-color));}
+            .profile-info-container {
+                @include dFlex($ai: flex-start, $fd: column, $g: 20px);
+                padding-top: 0;
 
-            .profile-info {
-                border: var(--all-h1-color) solid 1px;
-                border-radius: 30px;
-                background-color: white;
-                padding: 36px;
-                max-width: 568px;
+                h1 {
+                    @include font-karla(
+                        $fs: 4rem,
+                        $fw: 700,
+                        $c: var(--all-h1-color)
+                    );
+                }
 
-                p {@include font-karla($fs: 1.125rem, $c: var(--all-p-color));padding-bottom: 20px;}
+                h2 {
+                    color: var(--all-h1-color);
+                }
 
-                div {
-                    display: grid;
-                    grid-template-columns: auto 1fr;
-                    gap: 20px;
-                    align-items: flex-start;
+                h4 {
+                    @include font-karla(
+                        $fs: 1.5rem,
+                        $fw: 700,
+                        $c: var(--all-h4-color)
+                    );
+                }
 
-                    img {
-                        height: 32px;
-                        width: 32px;
-                        margin: 4px 0 0 -16px;
+                .profile-info {
+                    padding: 36px;
+                    max-width: 568px;
+
+                    h2 {
+                        color: var(--all-h1-color);
                     }
 
                     p {
-                        color: var(--all-p-color);
+                        @include font-karla(
+                            $fs: 1.125rem,
+                            $c: var(--all-p-color)
+                        );
+                        padding-bottom: 20px;
+                    }
+
+                    // Standort und Navigation
+                    .location-info {
+                        display: flex;
+                        align-items: center;
+                        gap: 16px;
+                        width: 100%;
+
+                        .maps-wrapper {
+                            position: relative;
+                            flex-shrink: 0;
+
+                            .maps-link {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                width: 40px;
+                                height: 40px;
+                                padding: 4px;
+                                border: none;
+                                border-radius: 10px;
+                                background: transparent;
+                                cursor: pointer;
+                                transition: background 0.2s ease;
+
+                                &:hover {
+                                    background: rgba(128, 128, 128, 0.12);
+                                }
+
+                                .google-maps-icon {
+                                    width: 32px;
+                                    height: 32px;
+                                    object-fit: contain;
+                                    margin: 0;
+                                }
+                            }
+
+                            .navigation-menu {
+                                position: absolute;
+                                top: 45px;
+                                left: 0;
+                                z-index: 100;
+                                width: 200px;
+                                padding: 8px;
+                                border-radius: 12px;
+                                background: var(--all-bg-color, white);
+                                border: 1px solid rgba(128, 128, 128, 0.2);
+                                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+                                display: flex;
+                                flex-direction: column;
+                                gap: 4px;
+
+                                a {
+                                    padding: 12px;
+                                    border-radius: 8px;
+                                    text-decoration: none;
+                                    color: var(--all-p-color);
+                                    transition: background 0.2s ease;
+
+                                    &:hover {
+                                        background: rgba(128, 128, 128, 0.12);
+                                    }
+                                }
+                            }
+                        }
+
+                        p {
+                            flex: 1;
+                            margin: 0;
+                            padding: 0;
                         }
                     }
                 }
             }
         }
     }
+}
 
-
-
-
-@media (max-width: 1024px),
-
+// Tablet
+@media (max-width: 1024px) {
     section {
         .about-me-wrapper {
             @include dFlex($fd: column, $ai: center, $g: 40px);
 
-          .about-me-content {
+            .about-me-content {
                 @include dFlex($fd: column, $ai: center, $g: 40px);
-
-            .profile-info-container {
-                .profile-info {
-                    div {
-                        img {
-                            margin: unset;
-                        }
-                    }
-                }
             }
         }
     }
 }
 
-
-@media (max-width: 768px),
-(pointer: coarse) {
+// Smartphone
+@media (max-width: 768px), (pointer: coarse) {
     section {
         .about-me-wrapper {
             padding: 80px 24px 56px 24px;
 
             .about-me-content {
-            .profile-picture-container {
-                .profile-picture {
-                    &:hover {
-                        transform: translate(16px, -16px);
-                    }
+                .profile-picture-container {
+                    .profile-picture {
+                        &:hover {
+                            transform: translate(16px, -16px);
+                        }
 
-                    &:active {
-                        transform: translate(16px, -16px);
-                        content: url('/assets/img/about_me/profile_hover.jpg');
-                    }
+                        &:active {
+                            transform: translate(16px, -16px);
+                            content: url('/assets/img/about_me/profile_hover.jpg');
+                        }
 
-                    &:focus {
-                        transform: translate(16px, -16px);
-                        content: url('/assets/img/about_me/profile_hover.jpg');
+                        &:focus {
+                            transform: translate(16px, -16px);
+                            content: url('/assets/img/about_me/profile_hover.jpg');
+                        }
                     }
                 }
-            }
 
-            .profile-info-container {
-                .profile-info {
-                    p {
-                        @include font-karla($fs: 1rem, $c: var(--all-p-color));
+                .profile-info-container {
+                    width: 100%;
+
+                    .profile-info {
+                        width: 100%;
+
+                        p {
+                            @include font-karla(
+                                $fs: 1rem,
+                                $c: var(--all-p-color)
+                            );
+                        }
                     }
                 }
             }
         }
     }
 }
-}
 
-@media (max-width: 480px),
-(pointer: coarse) {
+// Kleine Smartphones
+@media (max-width: 480px), (pointer: coarse) {
     section {
         .about-me-wrapper {
             padding: 80px 16px 56px 16px;
 
             .about-me-content {
-            .profile-picture-container {
-                .profile-picture {
-                    &:hover {
-                        transform: translate(8px, -8px);
-                    }
+                .profile-picture-container {
+                    .profile-picture {
+                        &:hover {
+                            transform: translate(8px, -8px);
+                        }
 
-                    &:active {
-                        transform: translate(8px, -8px);
-                        content: url('/assets/img/about_me/profile_hover.jpg');
-                    }
+                        &:active {
+                            transform: translate(8px, -8px);
+                            content: url('/assets/img/about_me/profile_hover.jpg');
+                        }
 
-                    &:focus {
-                        transform: translate(8px, -8px);
-                        content: url('/assets/img/about_me/profile_hover.jpg');
+                        &:focus {
+                            transform: translate(8px, -8px);
+                            content: url('/assets/img/about_me/profile_hover.jpg');
+                        }
                     }
                 }
             }
         }
     }
 }
-}
 
-@media (max-width: 380px),
-(pointer: coarse) {
+// Sehr kleine Smartphones
+@media (max-width: 380px), (pointer: coarse) {
     section {
         .about-me-wrapper {
             .about-me-content {
-            .profile-info-container {
-                .profile-info {
-                    padding: 16px;
-
-                    p {
-                        hyphens: auto;
-                        word-break: break-word;
-                        -webkit-hyphens: auto;
-                        -moz-hyphens: auto;
-                        -ms-hyphens: auto;
-                    }
-
-                    div {
-                        gap: 16px;
+                .profile-info-container {
+                    .profile-info {
+                        padding: 16px;
 
                         p {
                             hyphens: auto;
@@ -215,10 +278,13 @@ section {
                             -moz-hyphens: auto;
                             -ms-hyphens: auto;
                         }
+
+                        .location-info {
+                            gap: 10px;
+                        }
                     }
                 }
             }
         }
     }
-}
 }
