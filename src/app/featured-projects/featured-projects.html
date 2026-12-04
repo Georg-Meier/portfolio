@@ -114,17 +114,21 @@
                 <div class="block">
 
                     <div
-                        (click)="overlay.openDialog(1)"
-                        class="block-left">
+    class="block-left"
+    (click)="openWebsite()"
+    (keydown.enter)="openWebsite()"
+    (keydown.space)="openWebsite(); $event.preventDefault()"
+    role="link"
+    tabindex="0"
+    aria-label="Vorstellungswebseite auf birich.de öffnen"
+>
+    <div class="project-info">
+        <h3>Vorstellungswebseite</h3>
 
-                        <div class="project-info">
-                            <h3>Vorstellungswebseite</h3>
-
-                            <div class="work-sets">
-                            </div>
-                        </div>
-
-                    </div>
+        <div class="work-sets">
+        </div>
+    </div>
+</div>
 
                 </div>
 
