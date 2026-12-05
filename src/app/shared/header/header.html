@@ -1,23 +1,30 @@
+
 <header>
     <div class="header-wrapper">
         <div class="nav-wrapper">
             <nav>
                 <ul>
                     <li>
-                        <a href="/#app-about-me" (click)="scroll.scrollTo('app-about-me', $event)">
+                        <a href="/#app-about-me"
+                           (click)="scroll.scrollTo('app-about-me', $event)">
                             Über uns
                         </a>
                     </li>
+
                     <li>
-                        <a href="/#skill-set" (click)="scroll.scrollTo('skill-set', $event)">
+                        <a href="/#skill-set"
+                           (click)="scroll.scrollTo('skill-set', $event)">
                             Services/Projekte
                         </a>
                     </li>
+
                     <li>
-                        <a href="/#contact" (click)="scroll.scrollTo('contact', $event)">
+                        <a href="/#contact"
+                           (click)="scroll.scrollTo('contact', $event)">
                             Kontakt
                         </a>
                     </li>
+
                     <li>
                         <a routerLink="/legal-notice">
                             Impressum
@@ -27,24 +34,43 @@
             </nav>
 
             <div class="social-icons">
-                <a href="https://wa.me/4917664629868" target="_blank" class="whatsapp-link" title="WhatsApp">
+                <a href="https://wa.me/4917664629868"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="whatsapp-link"
+                   title="WhatsApp">
                     <img src="/assets/img/header/whatsapp_logo.png" alt="WhatsApp" />
                 </a>
-                <a href="tel:+496021123456" class="phone-link" title="Telefon">
+
+                <a href="tel:+496021123456"
+                   class="phone-link"
+                   title="Telefon">
                     <img src="/assets/img/header/telephone.png" alt="Telefon" />
                 </a>
-                <a href="https://www.instagram.com/georg.meier.1?igsh=NDYzazVnYmcwcmZp" target="_blank"
-                    class="instagram-link" title="Instagram">
+
+                <a href="https://www.instagram.com/georg.meier.1?igsh=NDYzazVnYmcwcmZp"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="instagram-link"
+                   title="Instagram">
                     <img src="/assets/img/header/instagram_logo.png" alt="Instagram" />
                 </a>
 
-                <a href="https://www.facebook.com/share/19DLg14kET/" target="_blank" class="facebook-link"
-                    title="Facebook">
+                <a href="https://www.facebook.com/share/19DLg14kET/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="facebook-link"
+                   title="Facebook">
                     <img src="/assets/img/header/facebook_logo.png" alt="Facebook" />
                 </a>
             </div>
-            <svg (click)="openNavDialog()" width="48" height="48" viewBox="0 0 48 48" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
+
+            <svg (click)="openNavDialog()"
+                 width="48"
+                 height="48"
+                 viewBox="0 0 48 48"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
                 <path d="M8 14H40" stroke="#000000" stroke-width="3" stroke-linecap="round" />
                 <path d="M8 24H40" stroke="#000000" stroke-width="3" stroke-linecap="round" />
                 <path d="M8 34H40" stroke="#000000" stroke-width="3" stroke-linecap="round" />
@@ -58,22 +84,29 @@
         <nav>
             <ul>
                 <li>
-                    <a href="/#app-about-me" (click)="scroll.scrollTo('app-about-me', $event); closeNavDialog()">
+                    <a href="/#app-about-me"
+                       (click)="scroll.scrollTo('app-about-me', $event); closeNavDialog()">
                         Über uns
                     </a>
                 </li>
+
                 <li>
-                    <a href="/#skill-set" (click)="scroll.scrollTo('skill-set', $event); closeNavDialog()">
+                    <a href="/#skill-set"
+                       (click)="scroll.scrollTo('skill-set', $event); closeNavDialog()">
                         Services/Projekte
                     </a>
                 </li>
+
                 <li>
-                    <a href="/#contact" (click)="scroll.scrollTo('contact', $event); closeNavDialog()">
+                    <a href="/#contact"
+                       (click)="scroll.scrollTo('contact', $event); closeNavDialog()">
                         Kontakt
                     </a>
                 </li>
+
                 <li>
-                    <a routerLink="/legal-notice">
+                    <a routerLink="/legal-notice"
+                       (click)="closeNavDialog()">
                         Impressum
                     </a>
                 </li>

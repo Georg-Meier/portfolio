@@ -1,70 +1,105 @@
+
 @use '../../mixin.scss' as *;
 
 section {
-    min-height: calc(100vh - 220px);
-    width: 100%;
-    background: linear-gradient(45deg, var(--dark) 36%, var(--dark-green) 69%);
     @include dFlex($fd: column);
+    width: 100%;
+    min-height: calc(100vh - 220px);
+    background: var(--all-bg-color);
 
     .legal-notice-wrapper {
-        @include dFlex($fd: column);
-        padding: 160px 80px 0 80px;
+        @include dFlex($fd: column, $ai: flex-start, $g: 40px);
+        padding: 152px 80px 128px 80px;
+        width: 100%;
         max-width: 1920px;
 
         .arrow {
             display: none;
             width: 32px;
             height: 32px;
+            color: var(--all-h1-color);
+            transition: color 0.3s ease;
 
             &:hover {
                 color: var(--turquoise);
             }
         }
 
+        h2 {
+            width: 100%;
+            text-align: center;
+            @include font-karla(
+                $fs: 4rem,
+                $fw: 700,
+                $c: var(--all-h1-color)
+            );
+        }
+
         .legal-notice-content {
-            @include dFlex($fd: column, $ai: flex-start);
-            padding: 0px 80px 0 80px;
+            @include dFlex($fd: column, $ai: flex-start, $g: 12px);
+            width: 100%;
+            padding: 0 80px;
+            box-sizing: border-box;
 
             h3 {
-                @include font-karla($fs: 1.25rem, $fw: 700, $c: var(--white));
+                @include font-karla(
+                    $fs: 1.5rem,
+                    $fw: 700,
+                    $c: var(--all-h1-color)
+                );
+                padding-top: 20px;
             }
 
             ul {
-                @include font-karla($fs: 1rem, $fw: 400, $c: var(--turquoise));
-                padding: 24px;
+                @include font-karla(
+                    $fs: 1.125rem,
+                    $fw: 400,
+                    $c: var(--all-p-color)
+                );
+                padding: 16px 24px;
             }
 
             p {
-                @include font-karla($fs: 1rem, $fw: 400, $c: var(--turquoise));
-                padding-bottom: 24px;
+                @include font-karla(
+                    $fs: 1.125rem,
+                    $fw: 400,
+                    $c: var(--all-p-color)
+                );
+                padding-bottom: 20px;
             }
 
             a {
-                color: var(--white);
+                color: var(--all-h1-color);
                 transition: all 0.3s ease;
 
                 &:hover {
                     color: var(--turquoise);
-                    text-shadow: 0 0 10px var(--turquoise), 0 0 20px var(--turquoise);
+                    text-shadow: 0 0 10px var(--turquoise),
+                                 0 0 20px var(--turquoise);
                 }
             }
 
             span {
-                color: var(--white);
+                color: var(--all-h1-color);
+                font-weight: 700;
             }
         }
     }
 }
 
+// Tablet
 @media (max-width: 1024px) {
     section {
-        .arrow {
-            display: flex !important;
-        }
-
         .legal-notice-wrapper {
-            align-items: unset;
-            padding: 120px 80px 0 80px;
+            padding: 120px 80px 80px 80px;
+
+            .arrow {
+                display: flex;
+            }
+
+            h2 {
+                font-size: 3.5rem;
+            }
 
             .legal-notice-content {
                 padding: 0;
@@ -73,18 +108,52 @@ section {
     }
 }
 
+// Smartphone
 @media (max-width: 768px) {
     section {
         .legal-notice-wrapper {
-            padding: 100px 24px 0 24px;
+            padding: 80px 24px 56px 24px;
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            .legal-notice-content {
+                h3 {
+                    font-size: 1.25rem;
+                }
+
+                p, ul {
+                    @include font-karla(
+                        $fs: 1rem,
+                        $c: var(--all-p-color)
+                    );
+                }
+            }
         }
     }
 }
 
+// Kleine Smartphones
 @media (max-width: 480px) {
     section {
         .legal-notice-wrapper {
-            padding: 100px 16px 0 16px;
+            padding: 80px 16px 56px 16px;
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .legal-notice-content {
+                h3 {
+                    font-size: 1.125rem;
+                }
+
+                p {
+                    hyphens: auto;
+                    overflow-wrap: break-word;
+                }
+            }
         }
     }
 }
