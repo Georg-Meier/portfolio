@@ -51,10 +51,12 @@ footer {
                     }
                 }
 
-                &:focus,
+                &:focus{
+                    outline: none;
+                }
                 &:focus-visible {
                     outline: none;
-                    color: var(--letters);
+                    color: var(--all-p-color);
                     text-shadow: none;
                 }
             }
@@ -84,10 +86,13 @@ footer {
                     }
                 }
 
-                &:focus,
+                &:focus{
+                    outline: none;
+                   
+                }
                 &:focus-visible {
                     outline: none;
-                    color: var(--letters);
+                    color: var(--all-p-color);
                     text-shadow: none;
                 }
             }
