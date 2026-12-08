@@ -34,7 +34,7 @@ export class App implements AfterViewInit, OnDestroy {
     favicon: FaviconService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
-    favicon.init('/transparent_logo_b_light.png', '/transparent_logo_b_dark.png');
+    favicon.init( '/assets/img/header/logo_w.png', '/assets/img/header/logo_w.png');
   }
 
   /** Initializes the optimized glow effect for mouse interaction */
