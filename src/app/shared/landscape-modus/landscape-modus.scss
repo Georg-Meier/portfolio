@@ -35,7 +35,7 @@
     }
 
     h2 {
-      @include font-karla($fs: 3rem, $fw: 700, $c: var(--turquoise));
+      @include font-karla($fs: 3rem, $fw: 700, $c: var(--all-h1-color));
       padding-top: 24px ;
     }
 

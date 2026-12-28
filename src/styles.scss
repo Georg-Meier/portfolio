@@ -125,22 +125,20 @@ h2 {
     -moz-hyphens: auto;
     -ms-hyphens: auto;
 
-    @media (max-width: 1024px),
-    (pointer: coarse) {
+    @media (max-width: 1024px) {
         @include mixin.font-fira-code($fs: 3.2rem, $fw: 700);
         padding-bottom: 14px;
     }
 
-    @media (max-width: 380px),
-    (pointer: coarse) {
+    @media (max-width: 380px) {
         @include mixin.font-fira-code($fs: 2.25rem, $fw: 700);
     }
 
-}
+    }
 
 .btn {
     height: 48px;
-    border: 1px solid var(--white);
+    border: 1px solid var(--all-h1-color);
     border-radius: 100px;
     padding: 0px 24px;
     overflow: hidden;
@@ -149,7 +147,7 @@ h2 {
     @include mixin.font-karla($fs: 1.12rem);
 
     &:hover {
-        border-color: var(--turquoise);
+        border-color: var(--all-h1-color);
 
         span {
             animation: none;
@@ -174,27 +172,7 @@ h2 {
     }
 }
 
-@media (max-width: 1024px),
-(pointer: coarse) {
-    .btn {
 
-        &:not(:hover) {
-
-            span {
-                animation: scroll-text-button 3s linear infinite;
-                color: brown;
-                transition: none;
-            }
-        }
-    }
-}
-
-@media (max-width: 380px),
-(pointer: coarse) {
-    .btn {
-        padding: 0px 0;
-    }
-}
 
 @keyframes scroll-text-button {
     0% {

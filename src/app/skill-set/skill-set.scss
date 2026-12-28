@@ -19,11 +19,11 @@ section {
             max-width: 568px;
 
             >h4 {
-                @include font-karla($fs: 1.5rem, $fw: 700, $c: var(--turquoise));
+                @include font-karla($fs: 1.5rem, $fw: 700, $c: var(--all-h1-color));
             }
 
             .skill-set {
-                border: var(--turquoise) solid 1px;
+                border: var(--all-h1-color) solid 1px;
                 border-radius: 30px;
                 background-color: var(--dark-green);
                 padding: 36px;
@@ -45,7 +45,7 @@ section {
                 }
 
                 .turquoise {
-                    color: var(--turquoise);
+                    color: var(--all-h1-color);
                 }
 
                 .btn {
@@ -104,7 +104,7 @@ section {
                     }
 
                     p {
-                        color: var(--turquoise) !important;
+                        color: var(--all-h1-color);
                     }
 
                     .interest-skills {
@@ -204,7 +204,7 @@ section {
             .text-container {
                 .skill-set {
                     a {
-                        border-color: var(--turquoise);
+                        border-color: var(--all-h1-color);
                     }
                 }
             }

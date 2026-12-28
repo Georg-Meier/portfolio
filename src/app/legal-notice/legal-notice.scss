@@ -21,7 +21,7 @@ section {
             transition: color 0.3s ease;
 
             &:hover {
-                color: var(--turquoise);
+                color: var(--all-h1-color);
             }
         }
 
@@ -73,9 +73,9 @@ section {
                 transition: all 0.3s ease;
 
                 &:hover {
-                    color: var(--turquoise);
-                    text-shadow: 0 0 10px var(--turquoise),
-                                 0 0 20px var(--turquoise);
+                    color: var(--all-h1-color);
+                    text-shadow: 0 0 10px var(--all-h1-color),
+                                 0 0 20px var(--all-h1-color);
                 }
             }
 

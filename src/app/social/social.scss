@@ -65,7 +65,7 @@ section {
 
                 .comment {
                     @include dFlex($jc: space-between, $ai: unset, $fd: column);
-                    border: 1px solid var(--turquoise);
+                    border: 1px solid var(--all-h1-color);
                     border-radius: 20px;
                     padding: 38px;
                     background-color: grey;
@@ -209,7 +209,7 @@ section {
     section {
         .social-wrapper {
             h3 {
-                @include font-fira-code($fs: 1.6rem, $fw: 700, $c: var(--turquoise));
+                @include font-fira-code($fs: 1.6rem, $fw: 700, $c: var(--all-h1-color));
                 margin-bottom: 24px;
             }
 
